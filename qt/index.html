@@ -296,7 +296,7 @@ textarea.field{min-height:130px;resize:vertical;margin-top:10px;border-radius:va
   </div>
   <div class="feed" id="feed"></div>
   <div class="arch" id="arch"></div>
-  <div class="foot">주트로 고등부 · 평택성결교회</div>
+  <div class="foot"><img class="flogo" src="../logo.png" alt="JUTRO 주트로 고등부 · 평택성결교회"></div>
 </section>
 <div class="toast" id="toast"></div>
 <style>
@@ -310,7 +310,7 @@ textarea.field{min-height:130px;resize:vertical;margin-top:10px;border-radius:va
 .callout.cb-gray{background:#fff3dc!important}
 .callout.cb-blue{background:var(--pat-blue)!important;color:#fff3dc}
 .callout.cb-orange{background:#e2531f!important;color:#fff3dc}
-.callout.cb-yellow{background:var(--pat-mustard)!important;color:var(--ink)}
+.callout.cb-yellow{background:#fff3dc!important;color:var(--ink);box-shadow:inset 5px 0 0 #f3a21f!important}
 .callout.cb-purple{background:#4c9a39!important;color:#fff3dc}
 .callout.cb-brown{background:var(--pat-ink)!important;color:#fff3dc}
 .callout.cb-blue b,.callout.cb-orange b{color:#fff;background:none;font-weight:800}
@@ -356,11 +356,11 @@ details[open]>summary::after{background:var(--ink)!important;color:#fff3dc}
 .feed h4{font-family:Pretendard,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
 .feed h4 small{font-weight:600;font-size:12px;color:var(--sub)}
 .post{background:#fff3dc;border:1.5px solid var(--ink);border-radius:16px;padding:12px 14px;margin:0 0 10px}
-.post:nth-child(3n+2){background:var(--pat-mustard)}
+.post:nth-child(3n+2){background:#fff3dc}
 .post:nth-child(3n+3){background:#fff3dc}
 .post .who{display:flex;justify-content:space-between;font-family:Pretendard,sans-serif;font-weight:800;font-size:13px}
 .post .who span{font-weight:600;color:var(--sub);font-size:12px}
-.post:nth-child(3n+2) .who span{color:#6b4410}
+.post:nth-child(3n+2) .who span{color:var(--sub)}
 .post p{margin:6px 0 0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
 .post.me{background:var(--pat-ink);color:#fff3dc}.post.me .who span{color:#fbe07a}
 .feed .empty{font-family:Pretendard,sans-serif;font-size:14px;color:var(--sub);text-align:center;padding:16px 0}
@@ -381,9 +381,10 @@ details[open]>summary::after{background:var(--ink)!important;color:#fff3dc}
 /* 정리 버전: 단순하고 센스 있게 — 세리프 이탤릭 영문 + Pretendard, 얇은 선, 장식 최소화 */
 .logo{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;letter-spacing:-.5px;transform:none}
 .logo span{color:var(--red)}
-.dnav{border:1.5px solid var(--ink);border-radius:999px;box-shadow:none;background:transparent;padding:1px 3px}
+.dnav{border:1.5px solid var(--ink);border-radius:999px;box-shadow:none;background:#fff;padding:1px 3px}
+.top{background:var(--paper)}
 .dnav button{font-weight:500}
-.dnav span{font-family:Pretendard,sans-serif;font-weight:700;font-size:13px}
+.dnav span{font-family:Pretendard,sans-serif;font-weight:800;font-size:15px;color:var(--ink)}
 .hero{border:1.5px solid var(--ink);border-radius:22px;box-shadow:none}
 .tag,.streak{font-family:Pretendard,sans-serif;font-weight:700;font-size:12px;padding:4px 10px;border:0;border-radius:999px;transform:none}
 .tag{background:rgba(255,243,220,.95)}
@@ -429,6 +430,7 @@ td,th{border:1px solid rgba(31,26,23,.2)}
 .err,.past,.foot{font-family:Pretendard,sans-serif;font-weight:600;font-size:13px}
 .err{color:var(--red)}
 .toast{font-family:Pretendard,sans-serif;font-weight:700;font-size:14px;border:1.5px solid var(--ink);border-radius:999px;box-shadow:none;padding:9px 16px}
+.flogo{display:block;width:150px;max-width:50%;height:auto;margin:0 auto;opacity:.9}
 </style>
 
 
