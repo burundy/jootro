@@ -444,6 +444,7 @@ const api = (p, o={}) => fetch(CFG.URL + '/rest/v1/' + p, {...o, headers:{...H, 
 const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 const DAYS=['일','월','화','수','목','금','토'];
 const today = () => { const n=new Date(Date.now()+9*3600e3); return n.toISOString().slice(0,10); };
+const isWeekend = s => { const [y,m,d]=s.split('-').map(Number); const w=new Date(Date.UTC(y,m-1,d)).getUTCDay(); return w===0||w===6; };
 const fmt = s => { const [y,m,d]=s.split('-').map(Number); return `${m}.${d} (${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]})`; };
 let dev = ls.get('gm_dev',null);
 if(!dev){ dev = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)+Date.now()); ls.set('gm_dev',dev); }
@@ -584,11 +585,16 @@ function setFire(count, names, animate){
   hero.classList.toggle('cool', count>1 && count<GOAL);
   $('pct').innerHTML = pct + '<small>%</small>';
   const left=GOAL-count; let m;
-  if(count===0) m='아직 불이 붙지 않았어요. 첫 장작을 넣어 주세요';
+  const bonus=isWeekend(cur);
+  if(bonus){
+    if(count===0) m='토·일은 <em>보너스 데이</em>! 묵상은 자유예요.<br>하고 싶은 친구는 장작 넣어 줘요';
+    else m=`보너스 데이에 <em>${count}명</em>이 장작을 넣었어요 🔥`;
+  }
+  else if(count===0) m='아직 불이 붙지 않았어요. 첫 장작을 넣어 주세요';
   else if(left>0) m=`<em>${count}명</em>이 장작을 넣었어요 · <em>${left}명</em>만 더`;
   else m=`오늘 주트로, 불붙었다. <em>${count}명</em>이 함께했어요`;
   $('fmsg').innerHTML=m;
-  const tag=$('goalTag'); tag.textContent = count>=GOAL ? 'ON FIRE!' : `목표 ${GOAL}명`;
+  const tag=$('goalTag'); tag.textContent = bonus ? 'BONUS DAY 🎁' : count>=GOAL ? 'ON FIRE!' : `목표 ${GOAL}명`;
   sticks(count);
   const box=$('names'); box.textContent='';
   (names||[]).forEach((n,i)=>{ const sp=document.createElement('span'); sp.textContent=n; sp.style.setProperty('--r',((i*37)%7-3)+'deg'); box.appendChild(sp); });
@@ -605,16 +611,24 @@ async function loadFire(animate){
   try{
     const r=await api('rpc/qt_fire',{method:'POST',body:JSON.stringify({d:cur})});
     const j=await r.json(); fireCount=j.count||0; setFire(fireCount, j.names, animate);
+    if(animate) loadGroup();
+  }catch(e){}
+}
+// 모두의 불 유지 일수: 평일 5명 이상이면 +1, 토·일(보너스 데이)은 끊기지 않음 (Supabase qt_streak)
+async function loadGroup(){
+  try{
+    const r=await api('rpc/qt_streak',{method:'POST',body:'{}'}); const j=await r.json();
+    const n=j.streak||0;
+    $('streak').textContent = n>0 ? `🔥 ${n}일째 유지 중` : '🔥 오늘 다시 불 붙이기';
   }catch(e){}
 }
 async function loadStreak(){
+  loadGroup();
   try{
     const r=await api('rpc/qt_my_days',{method:'POST',body:JSON.stringify({dev})});
     const days=new Set((await r.json()).map(x=>typeof x==='string'?x:Object.values(x)[0]));
     let n=0, d=new Date(today()+'T00:00:00Z');
     if(!days.has(today())) d.setUTCDate(d.getUTCDate()-1);
-    while(days.has(d.toISOString().slice(0,10))){ n++; d.setUTCDate(d.getUTCDate()-1); }
-    $('streak').textContent = n>0 ? `🔥 ${n}일 연속` : '';
     return days.has(today());
   }catch(e){ return false; }
 }
@@ -666,7 +680,7 @@ async function loadWord(){
     const q=rows[0];
     const head=document.createElement('div'); head.className='whead';
     head.innerHTML='<div class="wdate"></div><h1 class="wtitle"></h1><span class="wpass"></span>';
-    head.querySelector('.wdate').textContent=fmt(q.date)+(q.date===today()?' · TODAY':'');
+    head.querySelector('.wdate').textContent=fmt(q.date)+(q.date===today()?' · TODAY':'')+(isWeekend(q.date)?' · BONUS DAY':'');
     head.querySelector('.wtitle').textContent=q.title;
     head.querySelector('.wpass').textContent='📖 '+q.passage;
     const art=document.createElement('article'); art.className='doc';
