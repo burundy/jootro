@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설교노트 · JUTRO</title>
+<meta name="description" content="오늘 말씀을 보면서 내 폰에 적는 주트로 설교노트">
+<meta name="theme-color" content="#b40b18"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="설교노트"><meta property="og:description" content="오늘 말씀을 보면서 내 폰에 적는 주트로 설교노트"><meta property="og:image" content="https://burundy.github.io/jootro/og.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="설교노트">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" href="../icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#b40b18,#7d0610);--bg:light-dark(#fbf8f0,#191413);--ink:light-dark(#1d1a18,#f3ece2);--dim:light-dark(#6a5f58,#b3a69c);--line:light-dark(#e2d9ca,#3b312e);--acc:light-dark(#b40b18,#ff8a85);--mark:light-dark(#ffd3d0,#6b1a1f);--on:#fbf8f0;--ko:"Gothic A1","Apple SD Gothic Neo",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--ko);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,p,ol{margin:0;padding:0}[hidden]{display:none!important}
+button{font:700 15px/1.2 var(--ko);color:inherit;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1120px;margin:0 auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:var(--on);padding:10px 0 26px}#home{display:grid;place-items:center;min-height:44px;padding:0 12px;color:inherit;font-weight:700;font-size:15px;text-decoration:none}
+header :focus-visible{outline-color:var(--on)}
+nav{display:flex;align-items:center;margin-inline:-12px}nav b{flex:1;font-weight:700}nav button{font-size:22px;min-width:44px}nav button:disabled{opacity:.3}
+header h1{font:900 clamp(32px,8.5vw,52px)/1.12 var(--ko);letter-spacing:-.03em;margin-top:14px;text-wrap:balance}
+#ref{font-weight:700;font-size:17px;margin-top:10px}
+</style>
+<header><div class="in">
+<nav><button id="prev" aria-label="이전 설교">‹</button><b id="date"></b><button id="next" aria-label="다음 설교">›</button><a id="home" href="../park/">JUTRO Apps</a></nav>
+<h1 id="title">설교노트</h1><p id="ref">불러오는 중이에요</p>
+</div></header>
+<style>
+main{display:grid;gap:26px;padding-block:22px 10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.bar h2{font:900 20px/1.2 var(--ko)}.bar button{color:var(--acc);margin-right:-12px}
+#verses{list-style:none}
+#verses li{display:grid;grid-template-columns:26px 1fr;padding:7px 0;font-size:18px;line-height:1.75;cursor:pointer}
+#verses i{font:700 14px/31px var(--ko);color:var(--acc)}
+#verses li[aria-pressed=true] span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
+#note{display:block;width:100%;min-height:340px;resize:none;overflow:hidden;border:0;border-top:2px solid var(--acc);border-radius:0;color:inherit;padding:0 2px;font:700 21px/36px Gaegu,"Apple SD Gothic Neo",sans-serif;background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px)}
+#note:focus{outline:0}#note::placeholder{color:var(--dim)}
+#stat{font-size:14px;color:var(--dim)}
+.foot{display:flex;align-items:center;justify-content:space-between}#own{font-size:14px;color:var(--dim)}.foot button{color:var(--acc);margin-right:-12px}
+@media(min-width:820px){main{grid-template-columns:1fr 1fr;gap:56px;padding-top:34px}#sec{position:sticky;top:24px;align-self:start}}
+</style>
+<main class="in" id="main" hidden>
+<section id="sec"><div class="bar"><h2>오늘의 말씀</h2><button id="fold" aria-expanded="true">접기</button></div><ol id="verses"></ol></section>
+<section><div class="bar"><h2><label for="note">노트</label></h2><span id="stat" role="status"></span></div>
+<textarea id="note" placeholder="들으면서 적어요" autocomplete="off"></textarea>
+<div class="foot"><small id="own">내 폰에만 저장돼요</small><button id="copy">노트 복사</button></div></section>
+</main>
+<style>
+#past{padding-block:26px 70px}#past h2{font:900 20px/1.2 var(--ko);margin-bottom:8px}
+#list button{display:grid;grid-template-columns:62px 1fr;width:100%;text-align:left;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+#list time{color:var(--acc)}#list b{font-size:17px;font-weight:700}#list small{display:block;font:400 17px/1.4 Gaegu,sans-serif;color:var(--dim);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<section class="in" id="past" hidden><h2>지난 말씀과 노트</h2><div id="list"></div></section>
+<script>
+{
+const API='https://yqvgtvutrpamgfckyrgi.supabase.co/rest/v1/rpc/sn_list',KEY='sb_publishable_lkIiciml9EMktMlcIx2IaQ__k0gzuwt';
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const long=s=>{const d=day(s);return `${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+// Notes live only on this phone: sn_note:<date> = {text, marks:[verse number]}. Sermons are cached so the page opens without signal.
+let S=[],N={},cur=null,shown=null,kept=false;
+const get=id=>N[id]||(N[id]={text:'',marks:[],...LS.get('sn_note:'+id)});
+const stat=t=>$('stat').textContent=t;
+const grow=()=>{const e=$('note'),y=scrollY;e.style.height='auto';e.style.height=Math.max(340,e.scrollHeight+36)+'px';scrollTo(0,y)};
+const parse=b=>b.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\d+)[.\s]+(.*)$/);return m?{n:m[1],t:m[2]}:{n:'',t:x}});
+function load(rows){const lim=new Date();lim.setDate(lim.getDate()+1);const max=iso(lim);
+  S=rows.filter(r=>r.d<=max).map(r=>({id:r.d,date:r.d,title:r.title,ref:r.ref||'',verses:parse(r.body||'')})).sort((a,b)=>a.date.localeCompare(b.date))}
+function draw(){
+  if(!S.length)return;
+  if(!S.some(s=>s.id===cur))cur=S.at(-1).id;
+  const k=S.findIndex(s=>s.id===cur),s=S[k];
+  $('date').textContent=long(s.date);$('title').textContent=s.title;$('ref').textContent=s.ref;
+  $('prev').disabled=k<1;$('next').disabled=k>=S.length-1;$('main').hidden=false;$('sec').hidden=!s.verses.length;
+  const m=get(cur).marks;
+  $('verses').replaceChildren(...s.verses.map((v,i)=>{const li=document.createElement('li'),a=document.createElement('i'),b=document.createElement('span'),id=v.n||'p'+i;a.textContent=v.n;b.textContent=v.t;li.append(a,b);li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-pressed',m.includes(id));li.dataset.i=id;return li}));
+  const t=get(cur).text;if($('note').value!==t)$('note').value=t;
+  if(shown!==cur){shown=cur;stat('')}
+  grow();list();
+}
+function list(){
+  const o=S.filter(s=>s.id!==cur).reverse();$('past').hidden=!o.length;
+  $('list').replaceChildren(...o.map(s=>{const b=document.createElement('button'),t=document.createElement('time'),d=document.createElement('span'),h=document.createElement('b'),p=document.createElement('small'),x=day(s.date);t.textContent=`${x.getMonth()+1}.${x.getDate()}`;h.textContent=s.title;p.textContent=get(s.id).text.trim().split('\n')[0]||s.ref;d.append(h,p);b.append(t,d);b.onclick=()=>go(s.id);return b}));
+}
+function go(id){cur=id;draw();scrollTo(0,0)}
+function save(){stat(LS.set('sn_note:'+cur,get(cur))?'저장됨':'저장이 안 돼요. 노트를 복사해 두세요');if(!kept){kept=true;navigator.storage?.persist?.().catch(()=>{})}}
+$('note').addEventListener('input',e=>{get(cur).text=e.target.value;grow();save()});
+const tap=e=>{const li=e.target.closest('li');if(!li||String(getSelection()))return;const i=li.dataset.i,n=get(cur);n.marks=n.marks.includes(i)?n.marks.filter(x=>x!==i):[...n.marks,i];li.setAttribute('aria-pressed',n.marks.includes(i));save()};
+$('verses').addEventListener('click',tap);
+$('verses').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(e)}});
+const step=n=>{const k=S.findIndex(s=>s.id===cur)+n;if(S[k])go(S[k].id)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('fold').onclick=()=>{const h=$('verses').hidden=!$('verses').hidden;$('fold').textContent=h?'펼치기':'접기';$('fold').setAttribute('aria-expanded',!h)};
+$('copy').onclick=async()=>{const s=S.find(x=>x.id===cur),n=get(cur),m=s.verses.filter((v,i)=>n.marks.includes(v.n||'p'+i)).map(v=>`${v.n} ${v.t}`.trim()).join('\n');
+  try{await navigator.clipboard.writeText([`${long(s.date)}\n${s.title}\n${s.ref}`.trim(),m,n.text].filter(Boolean).join('\n\n'));$('copy').textContent='복사했어요'}catch{$('copy').textContent='복사가 안 돼요'}
+  setTimeout(()=>$('copy').textContent='노트 복사',1600)};
+addEventListener('resize',grow);document.fonts?.ready.then(grow);
+// Move to a newly opened week only when nobody is in the middle of a note.
+async function fresh(){
+  try{const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;
+    const rows=await r.json(),was=S.at(-1)?.id;LS.set('sn_weeks',rows);load(rows);if(cur===was&&document.activeElement!==$('note'))cur=null;
+    if(!S.length)$('ref').textContent='아직 올라온 말씀이 없어요';draw()}
+  catch{if(!S.length)$('ref').textContent='말씀을 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요'}
+}
+load(LS.get('sn_weeks')||[]);draw();fresh();
+let last=iso(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(last!==iso(new Date())||!S.length)){last=iso(new Date());fresh()}});
+}
+</script></body></html>
