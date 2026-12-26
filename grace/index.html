@@ -296,7 +296,7 @@ function skeleton(){
    <form id="qf"><label for="qb">말씀 듣고 받은 은혜</label><textarea id="qb" maxlength="1500">${esc(d.body||'')}</textarea>
    ${PV}<div class="fr"><input id="qn" maxlength="20" autocomplete="off" aria-label="이름 (안 써도 돼요)" placeholder="이름 (선택)" value="${esc(ls.get('name'))}">${PF}</div>
    <p class="err" id="qe" hidden></p><button class="go" id="qg">붙이기</button></form></section>
-  <div id="tw"></div><div id="wl"></div><div id="past"></div></div>`;
+  <div id="tw"></div><div id="wl"></div><div id="past"></div><p style="text-align:center;margin:26px 0 8px"><a href="admin/" style="color:inherit;font-size:13px;opacity:.7">관리</a></p></div>`;
   const body=document.getElementById('qb');body.oninput=()=>ls.set('draft_worship',JSON.stringify({title:d.title||'',body:body.value}));
   const pf=photoField(document.getElementById('qf'));
   document.getElementById('qf').onsubmit=async e=>{e.preventDefault();const g=document.getElementById('qg'),m=document.getElementById('qe'),n=document.getElementById('qn').value.trim();if(g.disabled)return;g.disabled=true;await pf.pending;
