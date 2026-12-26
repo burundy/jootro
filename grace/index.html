@@ -144,7 +144,9 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .wk::after{content:"";flex:1;min-width:14px;border-top:3px solid var(--paper);opacity:.55}
 .wk i{order:2;flex:none;font-style:normal;font-size:13px;opacity:.85}
 .pfb{flex:none;min-height:40px;font-size:14px;padding:0 12px}
-.pv{display:flex;align-items:flex-end;gap:10px;margin-top:8px}.pv img{width:96px;height:96px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:#ddd}
+.pv{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pv figure{position:relative;margin:0}.pv img{display:block;width:72px;height:72px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:#ddd}
+.pv button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0;border-radius:50%;background:var(--ink);color:var(--paper);font:700 16px/1 sans-serif}
+.pv p{flex-basis:100%;font-size:14px}
 .note .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--ink);border-radius:9px;background:rgba(0,0,0,.08);margin-bottom:6px}
 .note.s0 .ph,.note.s3 .ph{margin-top:4px}
 .phf{display:block;width:100%;max-height:70dvh;object-fit:contain;min-height:120px;margin:0 0 8px;border-radius:10px}
@@ -214,24 +216,43 @@ new MutationObserver(()=>document.querySelectorAll('img[data-ph]:not([data-w])')
 /* phone photos are re-drawn small before upload, which also drops location data */
 async function shrink(file){
   const u=URL.createObjectURL(file),im=new Image();im.src=u;try{await im.decode()}finally{URL.revokeObjectURL(u)}
-  for(let max=1280;max>300;max*=.75)for(const q of[.8,.65]){const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<=450000)return d}
+  for(let max=1080;max>300;max*=.75)for(const q of[.78,.62]){const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<=260000)return d}
   throw new Error('bad photo')}
-const PF='<input type="file" accept="image/*" hidden><button type="button" class="pill pfb">사진 넣기</button>';
-/* value: null keeps what is there, '' removes it, a data url replaces it */
+const PF='<input type="file" accept="image/*" multiple hidden><button type="button" class="pill pfb">사진 넣기</button>';
+const PV='<div class="pv" hidden></div>',PMAX=10;
+/* new note: up to 10 photos, each becomes its own note. editing: one photo (keep, replace or remove) */
 function photoField(form,id){
-  const input=form.querySelector('input[type=file]'),btn=form.querySelector('.pfb'),pv=form.querySelector('.pv'),im=pv.querySelector('img'),text=form.querySelector('textarea'),err=form.querySelector('.err');
-  const f={value:null,has:!!(id&&ph.has(id)),pending:null,
-    reset(){f.value=null;pv.hidden=true;im.removeAttribute('src');input.value=''},
-    filled(){return !!f.value||(f.has&&f.value!=='')}};
-  if(f.has){im.dataset.ph=id;pv.hidden=false}
-  const take=file=>{if(!file)return;err.hidden=true;btn.textContent='사진 담는 중';f.pending=shrink(file).then(d=>{f.value=d;io.unobserve(im);im.src=d;pv.hidden=false})
-    .catch(()=>{err.textContent='이 사진은 넣을 수 없어요. 다른 사진을 골라 주세요.';err.hidden=false}).finally(()=>{btn.textContent='사진 넣기';input.value=''})};
-  btn.onclick=()=>input.click();input.onchange=()=>take(input.files[0]);
-  text.addEventListener('paste',e=>{const file=[...e.clipboardData?.files||[]].find(x=>x.type.startsWith('image/'));if(file){e.preventDefault();take(file)}});
-  pv.querySelector('button').onclick=()=>{io.unobserve(im);f.reset();f.value=f.has?'':null};
-  return f}
-const PV='<div class="pv" hidden><img alt="넣은 사진"><button type="button" class="link" style="color:var(--ink)">사진 빼기</button></div>';
+  const input=form.querySelector('input[type=file]'),btn=form.querySelector('.pfb'),pv=form.querySelector('.pv'),text=form.querySelector('textarea'),err=form.querySelector('.err');
+  if(id)input.multiple=false;
+  const f={list:[],removed:false,has:!!(id&&ph.has(id)),pending:Promise.resolve(),
+    reset(){f.list=[];f.removed=false;input.value='';draw()},
+    filled(){return f.list.length>0||(f.has&&!f.removed)},
+    value(){return f.list[0]||(f.removed?'':null)},
+    drop(i){f.list.splice(i,1);draw()}};
+  const say1=t=>{err.textContent=t;err.hidden=false};
+  const draw=()=>{const old=f.has&&!f.removed&&!f.list.length;
+    pv.innerHTML=(old?`<figure><img data-ph="${esc(id)}" alt="지금 사진"><button type="button" data-x="old" aria-label="사진 빼기">×</button></figure>`:'')
+      +f.list.map((d,i)=>`<figure><img src="${d}" alt="넣은 사진 ${i+1}"><button type="button" data-x="${i}" aria-label="사진 ${i+1} 빼기">×</button></figure>`).join('')
+      +(f.list.length>1?`<p>${f.list.length}장, 한 장씩 따로 올라가요</p>`:'');pv.hidden=!pv.innerHTML};
+  const take=files=>{if(!files.length)return;err.hidden=true;
+    f.pending=f.pending.then(async()=>{let bad=0,over=0;
+      for(const file of files){if(!id&&f.list.length>=PMAX){over++;continue}btn.textContent='사진 담는 중';
+        try{const d=await shrink(file);if(id){f.list=[d];f.removed=false}else f.list.push(d);draw()}catch(e){bad++}}
+      btn.textContent='사진 넣기';input.value='';
+      if(over)say1('사진은 한 번에 '+PMAX+'장까지 올릴 수 있어요.');else if(bad)say1('넣을 수 없는 사진 '+bad+'장은 빼고 담았어요.')})};
+  btn.onclick=()=>input.click();input.onchange=()=>take([...input.files]);
+  text.addEventListener('paste',e=>{const files=[...e.clipboardData?.files||[]].filter(x=>x.type.startsWith('image/'));if(files.length){e.preventDefault();take(files)}});
+  pv.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='old'){f.removed=true;draw()}else f.drop(+x.dataset.x)};
+  draw();return f}
+/* one note per photo. the text goes on the first photo, which is saved last so it shows on top.
+   saved photos leave the list, so pressing again after an error never posts one twice. */
+async function saveNotes(a,f,btn){
+  if(a.p_id||f.list.length<2)return rpc('gr_save',{...a,p_photo:f.value()});
+  const total=f.list.length,label=btn.textContent;
+  try{while(f.list.length){const i=f.list.length-1;btn.textContent=(total-i)+'/'+total+' 올리는 중';
+    await rpc('gr_save',{...a,p_body:i?'':a.p_body,p_color:(a.p_color+i)%6,p_shape:(a.p_shape+i)%4,p_photo:f.list[i]});f.drop(i)}}
+  finally{btn.textContent=label}}
 
 const THUMB='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h4v11H3zM7 11l4-8c2 0 3 1.5 2.500 3.500L13 9h6c1.500 0 2.300 1.300 2 2.700l-1.600 7.300c-.3 1.200-1.200 2-2.400 2H7"/></svg>';
 /* free board: thumbs up / down. every other board: 아멘 */
@@ -269,7 +290,7 @@ function skeleton(){
   const pf=photoField(document.getElementById('qf'));
   document.getElementById('qf').onsubmit=async e=>{e.preventDefault();const g=document.getElementById('qg'),m=document.getElementById('qe'),n=document.getElementById('qn').value.trim();if(g.disabled)return;g.disabled=true;await pf.pending;
     if(!body.value.trim()&&!pf.filled()){m.textContent=MSG.empty;m.hidden=false;g.disabled=false;return}m.hidden=true;
-    try{await rpc('gr_save',{p_id:null,p_slug:'worship',p_dev:dev,p_section:'grace',p_title:'',p_body:body.value,p_name:n,p_color:Math.floor(Math.random()*6),p_shape:Math.floor(Math.random()*4),p_secret:false,p_photo:pf.value});
+    try{await saveNotes({p_id:null,p_slug:'worship',p_dev:dev,p_section:'grace',p_title:'',p_body:body.value,p_name:n,p_color:Math.floor(Math.random()*6),p_shape:Math.floor(Math.random()*4),p_secret:false},pf,g);
       body.value='';pf.reset();body.blur();ls.set('name',n);ls.del('draft_worship');toast('Catch! 붙었어요');last='';await refresh()}
     catch(x){m.textContent=say(x);m.hidden=false}g.disabled=false}}
 function main(){
@@ -318,7 +339,7 @@ function write(p){
   const keep=()=>{if(!p)ls.set(dk,JSON.stringify({title:s.title,body:body.value}))};body.oninput=keep;
   el.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-s]');if(!t)return;if(t.dataset.c)s.color=+t.dataset.c;else s.section=t.dataset.s;paint();keep()});
   $('wf').onsubmit=async e=>{e.preventDefault();const g=$('wg');if(g.disabled)return;g.disabled=true;await pf.pending;if(!body.value.trim()&&!pf.filled()){$('we').textContent=MSG.empty;$('we').hidden=false;g.disabled=false;return}$('we').hidden=true;
-    try{const secret=p?p.secret:false;await rpc('gr_save',{p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret,p_photo:pf.value});
+    try{const secret=p?p.secret:false;await saveNotes({p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret},pf,g);
       ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':'Catch! 붙었어요');last='';await refresh()}
     catch(x){$('we').textContent=say(x);$('we').hidden=false;g.disabled=false}};
   body.focus()}
