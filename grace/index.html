@@ -82,6 +82,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .am{display:inline-flex;align-items:center;gap:5px;min-width:44px;justify-content:center;padding:0 9px;border:2px solid var(--ink);border-radius:18px 9px 16px 10px;background:rgba(255,255,255,.6);font-size:16px;min-height:38px;white-space:nowrap}
 .am.on{background:var(--red);color:var(--paper)}
 .th{display:inline-flex;align-items:center;justify-content:center;gap:4px}.th svg{display:block}.dn{display:inline-flex;transform:rotate(180deg)}
+.rs{display:flex;gap:6px;font-weight:700}
 .lab{display:inline-block;font-size:15px;line-height:1;padding:4px 8px;border-radius:9px 5px 8px 6px;background:var(--ink);color:var(--paper);margin:0 4px 7px 0}
 .note.hid{opacity:.5}
 .note.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(9deg);opacity:0}}
@@ -196,7 +197,7 @@ const THUMB='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke=
 function reacts(p,c){const id=esc(p.id);
   if(data.board.kind!=='free')return `<button class="${c} ${p.amened?'on':''}" data-a="amen" data-id="${id}" aria-pressed="${!!p.amened}">아멘 ${p.amens||''}</button>`;
   return [[1,'좋아요',p.amens],[-1,'싫어요',p.downs]].map(([v,t,n])=>`<button class="${c} th ${p.my===v?'on':''}" data-a="react" data-v="${v}" data-id="${id}" aria-label="${t}" aria-pressed="${p.my===v}">${v<0?'<span class="dn">'+THUMB+'</span>':THUMB}${n?' '+n:''}</button>`).join('')}
-const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}${p.title?`<h3>${esc(p.title)}</h3>`:''}<p>${esc(p.body)}</p><footer><span>${esc(p.name)}</span>${reacts(p,'am')}</footer></div>`;
+const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}${p.title?`<h3>${esc(p.title)}</h3>`:''}<p>${esc(p.body)}</p><footer><span>${esc(p.name)}</span><b class="rs">${reacts(p,'am')}</b></footer></div>`;
 function masonry(box,list,w){const n=Math.max(1,Math.min(6,Math.floor((box.clientWidth+14)/w))),cs=Array.from({length:n},()=>{const d=document.createElement('div');d.className='col';box.append(d);return d});
   for(const p of list){const c=cs.reduce((a,x)=>x.offsetHeight<a.offsetHeight?x:a);c.insertAdjacentHTML('beforeend',noteHtml(p))}}
 function board(){
