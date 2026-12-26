@@ -146,8 +146,6 @@ body.live{overflow:hidden}body.live #app{max-width:none;height:100dvh;padding:28
 const API='https://yqvgtvutrpamgfckyrgi.supabase.co/rest/v1/rpc/',KEY='sb_publishable_lkIiciml9EMktMlcIx2IaQ__k0gzuwt';
 const app=document.getElementById('app'),pop=document.getElementById('pop');
 const C=['#fbf8f0','#f6b3cf','#8ec9ee','#97d3a2','#c9b8ef','#ffb596'];
-const PROMPTS={worship:['마음에 남은 한 문장','감사한 것','하나님께 하고 싶은 말','이번 주에 해볼 것'],
-  grace:['제일 좋았던 순간','하나님이 주신 마음','고마운 사람'],feedback:['좋았던 점','아쉬웠던 점','다음엔 이렇게'],free:[]};
 const mem={};
 const ls={get(k){try{return localStorage.getItem('gr_'+k)??mem[k]??''}catch(e){return mem[k]??''}},set(k,v){mem[k]=v;try{localStorage.setItem('gr_'+k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem('gr_'+k)}catch(e){}}};
 let dev=ls.get('dev');if(dev.length<16){dev=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('dev',dev)}
@@ -187,7 +185,7 @@ const THUMB='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke=
 function reacts(p,c){const id=esc(p.id);
   if(data.board.kind!=='free')return `<button class="${c} ${p.amened?'on':''}" data-a="amen" data-id="${id}" aria-pressed="${!!p.amened}">아멘 ${p.amens||''}</button>`;
   return [[1,'좋아요',p.amens],[-1,'싫어요',p.downs]].map(([v,t,n])=>`<button class="${c} th ${p.my===v?'on':''}" data-a="react" data-v="${v}" data-id="${id}" aria-label="${t}" aria-pressed="${p.my===v}">${v<0?'<span class="dn">'+THUMB+'</span>':THUMB}${n?' '+n:''}</button>`).join('')}
-const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}${p.title?`<h3>${esc(p.title)}</h3>`:''}<p>${esc(p.body)}</p><footer><span>${esc(p.name)}</span><b class="rs">${reacts(p,'am')}</b></footer></div>`;
+const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}<p>${esc(p.body)}</p><footer><span>${esc(p.name)}</span><b class="rs">${reacts(p,'am')}</b></footer></div>`;
 function masonry(box,list,w){const n=Math.max(1,Math.min(6,Math.floor((box.clientWidth+14)/w))),cs=Array.from({length:n},()=>{const d=document.createElement('div');d.className='col';box.append(d);return d});
   for(const p of list){const c=cs.reduce((a,x)=>x.offsetHeight<a.offsetHeight?x:a);c.insertAdjacentHTML('beforeend',noteHtml(p))}}
 function board(){
@@ -210,7 +208,7 @@ function skeleton(){
   <div id="main"><header class="mh"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1></header>
   <nav class="tabs" id="tabs"></nav>
   <section class="now"><p id="wd"></p><h2 id="wt"></h2>
-   <form id="qf"><label for="qb">말씀 듣고 받은 은혜</label><textarea id="qb" maxlength="1500" placeholder="오늘 나에게 찾아온 하나님의 말씀은?">${esc(d.body||'')}</textarea>
+   <form id="qf"><label for="qb">말씀 듣고 받은 은혜</label><textarea id="qb" maxlength="1500">${esc(d.body||'')}</textarea>
    <label for="qn">이름 (안 써도 돼요)</label><input id="qn" maxlength="20" autocomplete="off" value="${esc(ls.get('name'))}">
    <p class="err" id="qe" hidden></p><button class="go" id="qg">붙이기</button></form></section>
   <div id="tw"></div><div id="wl"></div><div id="past"></div></div>`;
@@ -254,22 +252,22 @@ function write(p){
   const b=data.board,ev=b.kind==='event',dk='draft_'+b.slug;let d={};if(!p)try{d=JSON.parse(ls.get(dk)||'{}')}catch(e){}
   const s={section:p?p.section:sec,title:p?p.title:d.title||'',color:p?p.color:Math.floor(Math.random()*6),shape:Math.floor(Math.random()*4)};
   const el=sheet(`${bar(p?'고쳐 쓰기':b.kind==='free'?'프리노트 한 장':'한 장 붙이기')}<form id="wf">
-   ${ev?'<div class="chips" id="ss"><button type="button" class="chip" data-s="grace">은혜</button><button type="button" class="chip" data-s="feedback">피드백</button></div>':''}<div class="chips" id="ps"></div>
+   ${ev?'<div class="chips" id="ss"><button type="button" class="chip" data-s="grace">은혜</button><button type="button" class="chip" data-s="feedback">피드백</button></div>':''}
    <label for="wb" id="wl">내용</label><textarea id="wb" maxlength="1500" required>${esc(p?p.body:d.body||'')}</textarea>
    <label for="wn">이름이나 별명 (안 써도 돼요)</label><input id="wn" maxlength="20" autocomplete="off" value="${esc(p?p.name:ls.get('name'))}">
    <div class="sws" id="cs">${C.map((c,i)=>`<button type="button" class="sw" data-c="${i}" style="background:${c}" aria-label="메모지 색 ${i+1}"></button>`).join('')}</div>
    <p class="err" id="we" hidden></p><button class="go" id="wg">${p?'고치기':'붙이기'}</button></form>`,C[s.color]);
   const $=i=>el.querySelector('#'+i),body=$('wb');
-  const paint=()=>{const pr=PROMPTS[ev?s.section:b.kind]||[];$('ps').innerHTML=pr.map(t=>`<button type="button" class="chip ${t===s.title?'on':''}" data-t="${t}">${t}</button>`).join('');$('wl').textContent=s.title||'내용';el.style.setProperty('--c',C[s.color]);
+  const paint=()=>{el.style.setProperty('--c',C[s.color]);
     el.querySelectorAll('.sw').forEach((x,i)=>x.classList.toggle('on',i===s.color));el.querySelectorAll('#ss .chip').forEach(x=>x.classList.toggle('on',x.dataset.s===s.section))};paint();
   const keep=()=>{if(!p)ls.set(dk,JSON.stringify({title:s.title,body:body.value}))};body.oninput=keep;
-  el.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-c],[data-s]');if(!t)return;if(t.dataset.t)s.title=s.title===t.dataset.t?'':t.dataset.t;else if(t.dataset.c)s.color=+t.dataset.c;else{s.section=t.dataset.s;s.title=''}paint();keep()});
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-s]');if(!t)return;if(t.dataset.c)s.color=+t.dataset.c;else s.section=t.dataset.s;paint();keep()});
   $('wf').onsubmit=async e=>{e.preventDefault();const g=$('wg');if(g.disabled)return;if(!body.value.trim()){$('we').textContent=MSG.empty;$('we').hidden=false;return}g.disabled=true;$('we').hidden=true;
     try{const secret=p?p.secret:false;await rpc('gr_save',{p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret});
       ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':'Catch! 붙었어요');last='';await refresh()}
     catch(x){$('we').textContent=say(x);$('we').hidden=false;g.disabled=false}};
   body.focus()}
-function read(p){sheet(`${bar(p.title||(p.section==='feedback'?'피드백':'한 장'))}${p.secret?'<span class="lab">쌤들만</span>':''}<p class="full">${esc(p.body)}</p><p>${p.name?esc(p.name)+' · ':''}${day(p.at)}</p>
+function read(p){sheet(`${bar(p.section==='feedback'?'피드백':'한 장')}${p.secret?'<span class="lab">쌤들만</span>':''}<p class="full">${esc(p.body)}</p><p>${p.name?esc(p.name)+' · ':''}${day(p.at)}</p>
   <div class="row" style="margin:14px 0 0">${reacts(p,'pill')}${p.mine&&data.board.open?`<button class="pill" data-a="edit" data-id="${esc(p.id)}">고치기</button>`:''}${p.mine?`<button class="pill" data-a="del" data-id="${esc(p.id)}">지우기</button>`:''}</div>`,C[p.color])}
 /* QR */
 const qrOf=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q};
