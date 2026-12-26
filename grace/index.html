@@ -190,7 +190,8 @@ const day=ts=>{const d=new Date(ts),w=d.getDay();return `${d.getMonth()+1}월 ${
 const ymd=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const short=k=>`${+k.slice(5,7)}.${+k.slice(8)}`;
 /* a post belongs to the latest titled week on or before its date (within 6 days), else to that week's Sunday */
-function weekOf(ts){const k=ymd(ts),w=weeks.find(x=>x.d<=k);if(w&&(new Date(k)-new Date(w.d))/864e5<=7)return w.d;const d=new Date(ts);d.setDate(d.getDate()-d.getDay());return ymd(d)}
+/* a sermon week opens on the Saturday before it */
+function weekOf(ts){const k=ymd(ts),n=new Date(ts);n.setDate(n.getDate()+1);const nk=ymd(n),w=weeks.find(x=>x.d<=nk);if(w&&(new Date(k)-new Date(w.d))/864e5<=7)return w.d;const d=new Date(ts);d.setDate(d.getDate()-d.getDay());return ymd(d)}
 const weekName=k=>{const w=weeks.find(x=>x.d===k);return short(k)+(w?' “'+w.title+'”':' 주일')};
 const urlOf=(b,l)=>location.origin+location.pathname+(b?'?b='+b+(l?'&live=1':''):'');
 const go=(b,l)=>{history.pushState(null,'',urlOf(b,l));route()};
