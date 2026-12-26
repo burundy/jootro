@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>주트로 파크</title>
+<title>.Jpg (jutro park game. 베타)</title>
 <meta name="description" content="주트로 고등부 놀이동산에서 같이 놀자">
 <meta name="theme-color" content="#8fd3ff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="주트로 파크">
-<meta property="og:type" content="website"><meta property="og:title" content="주트로 파크">
+<meta name="apple-mobile-web-app-title" content=".Jpg">
+<meta property="og:type" content="website"><meta property="og:title" content=".Jpg (jutro park game. 베타)">
 <meta property="og:description" content="주트로 고등부 놀이동산에서 같이 놀자">
 <meta property="og:image" content="https://burundy.github.io/jootro/play/og.jpg"><meta property="og:url" content="https://burundy.github.io/jootro/play/">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png">
@@ -71,7 +71,7 @@ button{touch-action:manipulation}button:active{transform:translateY(2px)}button:
 #sheet.clear{background:none}
 .card{background:var(--paper);border:4px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:78dvh;overflow:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:700px){#sheet{align-items:center}#sheet.clear{justify-items:start;padding-left:5vw}.card{border-bottom:4px solid var(--ink);border-radius:26px}}
-.card h1{margin:0 0 4px;font-size:32px;line-height:1.1;font-weight:400}.card h2{margin:0 0 6px;font-size:26px;line-height:1.2;font-weight:400}.card p{margin:0 0 12px}
+.card h1 small{font-size:18px;white-space:nowrap}.card h1{margin:0 0 4px;font-size:32px;line-height:1.1;font-weight:400}.card h2{margin:0 0 6px;font-size:26px;line-height:1.2;font-weight:400}.card p{margin:0 0 12px}
 .card input{font:inherit;width:100%;height:50px;border:3px solid var(--ink);border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>button{flex:1}
 .hat button{padding:4px 2px;white-space:nowrap;font-size:16px;flex:1 1 auto}
@@ -376,11 +376,11 @@ const close=()=>{$('sheet').hidden=true};$('sheet').onclick=e=>{if(e.target===$(
 function mapSheet(){sheet(false,el('h2',{textContent:'어디로 갈까?'}),...SPOTS.map(p=>el('div',{className:'q'},el('div',{},el('b',{textContent:p.name}),el('small',{textContent:p.shop?`토마토 코인 ${S.coin}개`:p.game?`오늘 ${S.tb[p.id]||0}${GAMES[p.id][1]} · 최고 ${S.best[p.id]||0}${GAMES[p.id][1]}`:'타고 구경하기'})),el('button',{className:p.game?'red':'',textContent:'가기',onclick(){close();goTo(p)}}))),el('button',{className:'go',textContent:'닫기',onclick:close}))}
 $('tool').onclick=()=>{const b=(t,f)=>el('button',{textContent:t,onclick:f});sheet(false,el('h2',{textContent:'설정'}),el('div',{className:'row'},b('캐릭터 바꾸기',()=>{mode='intro';$('hud').hidden=true;intro()}),b('낮, 노을, 밤',()=>{setSky((sky+1)%3);close()})),
  el('div',{className:'row'},b(S.mus?'배경음악 끄기':'배경음악 켜기',()=>{S.mus=!S.mus;save();bgm(S.mus);close()}),b('황금 토마토 다시 숨기기',()=>{S.gold=[];save();goldHud();close()})),
- el('div',{className:'row'},b('큰 화면으로 공원 보기',()=>{close();big=true;document.body.classList.add('big');$('off').textContent='돌아가기';$('off').hidden=false;C.d=innerWidth>innerHeight?58:78;C.pitch=.62;scene.fog.near=120;scene.fog.far=260})),...(self.claude?[]:[el('a',{className:'home',href:'../park/',textContent:'JUTRO App으로 가기'})]),el('button',{className:'go',textContent:'닫기',onclick:close}))};
+ el('div',{className:'row'},b('큰 화면으로 공원 보기',()=>{close();big=true;document.body.classList.add('big');$('off').textContent='돌아가기';$('off').hidden=false;C.d=innerWidth>innerHeight?58:78;C.pitch=.62;scene.fog.near=120;scene.fog.far=260})),...(self.claude?[]:[el('a',{className:'home',href:'../park/',textContent:'JUTRO Apps로 가기'})]),el('button',{className:'go',textContent:'닫기',onclick:close}))};
 function intro(){const nm=el('input',{id:'nick',maxLength:8,placeholder:'닉네임 (8자까지)',value:S.name,autocomplete:'off',ariaLabel:'닉네임'});const sw=el('div',{className:'row sw pick'}),ht=el('div',{className:'row pick hat'});const re=()=>{[...sw.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S.shirt));[...ht.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==S.hat))};
  SHIRT.forEach((c,i)=>sw.append(el('button',{style:'background:#'+c.toString(16).padStart(6,'0'),ariaLabel:'옷 색 '+(i+1),onclick(){S.shirt=i;re()}})));for(const h in HATS){if(h=='crown'&&S.gold.length<GOLD.length&&S.hat!='crown')continue;const b=el('button',{textContent:HATS[h],onclick(){S.hat=h;re()}});b.dataset.h=h;ht.append(b)}re();
  const go=()=>{S.name=nm.value.trim().slice(0,8)||'나';save();nm.blur();setMe();close();$('hud').hidden=false;C.yaw=0;mode='walk';toast('조이스틱으로 걷고, 땅을 눌러도 걸어가요');beep(660,.15);if(!bg)bgm(true)};nm.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)go()};
- sheet(true,el('h1',{textContent:'주트로 파크'}),el('p',{textContent:'게임 8개와 숨은 황금 토마토 12개를 찾아보세요.'}),nm,sw,ht,el('button',{className:'red go',textContent:'들어가기',onclick:go}),el('p',{className:'note',style:'margin:10px 0 0',textContent:'닉네임과 점수는 순위표에서 친구들에게 보여요. 본명 대신 별명을 써 주세요.'}))}
+ sheet(true,el('h1',{},'.Jpg ',el('small',{textContent:'(jutro park game. 베타)'})),el('p',{textContent:'게임 8개와 숨은 황금 토마토 12개를 찾아보세요.'}),nm,sw,ht,el('button',{className:'red go',textContent:'들어가기',onclick:go}),el('p',{className:'note',style:'margin:10px 0 0',textContent:'닉네임과 점수는 순위표에서 친구들에게 보여요. 본명 대신 별명을 써 주세요.'}))}
 
 /* ---------- 미니게임 ---------- */
 let game=null,skyWas=0;
