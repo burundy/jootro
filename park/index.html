@@ -9,60 +9,38 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JUTRO PARK">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#b40b18;--ink:#1d1a18;--paper:#fbf8f0}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100dvh;background:var(--red);color:var(--ink);font:500 15px/1.45 "Gothic A1","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--paper);margin-bottom:16px}
-header img{width:74px;height:auto;transform:rotate(-5deg)}
-h1{margin:0;font-weight:900;font-size:clamp(24px,7vw,40px);line-height:1.1;text-shadow:3px 4px 0 var(--ink)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);border-radius:22px 12px 24px 14px;padding:14px 16px}
-a.card:active{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--ink)}
-a.card:focus-visible{outline:3px dashed var(--paper);outline-offset:4px}
-a.free{background:#cfe7fa}a.qt{background:#fde1cf}a.att{background:#d5efd9}
-h2{margin:0;font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px}
-h2 b{margin-left:auto;font-size:13px;background:var(--ink);color:var(--paper);border-radius:12px;padding:3px 10px;white-space:nowrap}
-p{margin:0}.t{font-weight:900;font-size:17px;color:var(--red)}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-li{background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{margin-top:auto;font-weight:900;font-size:14px}
-.wel{margin-top:14px;color:var(--paper);text-align:center;font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--red);color:var(--ink);overflow-x:hidden}
+main{max-width:460px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;color:var(--paper)}
+header img{width:132px;height:auto;transform:rotate(-5deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.3))}
+h1{margin:10px 0 26px;font:900 clamp(28px,8.5vw,38px)/1.1 "Gothic A1","Apple SD Gothic Neo",sans-serif;text-shadow:3px 4px 0 var(--ink)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+a{position:relative;display:grid;place-content:center;text-align:center;text-decoration:none;color:inherit;font:700 30px/1.15 Gaegu,"Apple SD Gothic Neo",sans-serif;padding:16px 12px;word-break:keep-all;border:2.5px solid var(--ink);box-shadow:5px 7px 0 rgba(20,5,5,.75);transform:rotate(var(--t));transition:transform .15s}
+a::before{content:"";position:absolute;top:-11px;left:50%;width:62px;height:21px;margin-left:-31px;background:rgba(255,255,255,.6);transform:rotate(var(--k))}
+a:active{transform:rotate(0) scale(.96);box-shadow:2px 3px 0 rgba(20,5,5,.75)}
+a:focus-visible{outline:3px dashed var(--paper);outline-offset:5px}
+.c{background:var(--paper);min-height:190px;font-size:36px;--t:-4deg;--k:5deg;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;z-index:1}
+.f{background:#8ec9ee;min-height:150px;margin-top:34px;--t:5deg;--k:-8deg;border-radius:38px 46px 36px 48px/44px 34px 48px 36px}
+.q{background:#f6b3cf;min-height:158px;margin-top:6px;--t:3deg;--k:-4deg;border-radius:50% 50% 16px 16px/44px 44px 16px 16px}
+.a{background:#97d3a2;min-height:172px;margin-top:-6px;--t:-5deg;--k:9deg;border-radius:14px 40px 16px 34px/36px 16px 40px 14px}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <header><img id="logo" alt="JESUS CATCH UP!" width="400" height="443"><h1>JUTRO PARK App</h1></header>
-<div class="grid">
- <a class="card" href="../grace/"><h2>은혜 Catch! <b id="gn" hidden></b></h2><p class="t" id="wt">이번 주 말씀 은혜 남기기</p><ul id="gl"></ul><p class="go">들어가기 →</p></a>
- <a class="card free" href="../grace/?b=free"><h2>주트로 프리노트 <b id="fn" hidden></b></h2><p>아무 말이나 막 붙이는 우리 자유 벽</p><ul id="fl"></ul><p class="go">들어가기 →</p></a>
- <a class="card qt" href="../qt/"><h2>GOD MORNING</h2><p>매일 말씀 읽고 God Morning! 누르기</p><p class="go">들어가기 →</p></a>
- <a class="card att" href="../"><h2>주트로 출석부 <b>쌤 전용</b></h2><p>비밀번호를 넣고 출석을 확인해요</p><p class="go">들어가기 →</p></a>
-</div>
-<p class="wel" id="wl" hidden></p>
+<nav>
+ <a class="c" href="../grace/">은혜<br>Catch!</a>
+ <a class="f" href="../grace/?b=free">주트로<br>프리노트</a>
+ <a class="q" href="../qt/">GOD<br>MORNING</a>
+ <a class="a" href="../">주트로<br>출석부</a>
+</nav>
 </main>
 <script src="../grace/label.js"></script>
-<script>
-const U='https://yqvgtvutrpamgfckyrgi.supabase.co/rest/v1/rpc/',K='sb_publishable_lkIiciml9EMktMlcIx2IaQ__k0gzuwt';
-const $=i=>document.getElementById(i);if(window.LABEL)$('logo').src=window.LABEL;
-const rpc=async(f,a={})=>{const r=await fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw 0;return r.json()};
-let dev='';try{dev=localStorage.getItem('gr_dev')||''}catch(e){}
-if(dev.length<16)dev='0'.repeat(32);
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const badge=(id,t)=>{$(id).textContent=t;$(id).hidden=false};
-const list=(id,posts)=>{$(id).replaceChildren(...posts.filter(p=>p.body&&!p.secret).slice(0,2).map(p=>{const li=document.createElement('li');li.textContent=p.body;return li}))};
-async function load(){
-  try{const [wk,w,f]=await Promise.all([rpc('gr_weeks_list'),rpc('gr_list',{p_slug:'worship',p_dev:dev,p_pw:null}),rpc('gr_list',{p_slug:'free',p_dev:dev,p_pw:null})]);
-    /* same rule as 은혜 Catch!: a sermon week opens on the Saturday before it */
-    const n=new Date();n.setDate(n.getDate()+1);const cur=wk.map(x=>x.d).filter(d=>d<=ymd(n)).sort().pop(),s=wk.find(x=>x.d===cur);
-    if(s){$('wt').textContent='“'+s.title+'”';const from=new Date(cur+'T00:00');from.setDate(from.getDate()-1);
-      const now=w.posts.filter(p=>new Date(p.at)>=from);badge('gn','이번 주 '+now.length+'장');list('gl',now)}
-    badge('fn',f.posts.length+'장');list('fl',f.posts)}catch(e){}
-  try{const we=await rpc('gr_welcome_list');if(we.length){$('wl').textContent='이번 주 환영해요: '+we.map(x=>x.name).join(', ');$('wl').hidden=false}}catch(e){}
-}
-load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-</script>
+<script>if(window.LABEL)document.getElementById('logo').src=window.LABEL</script>
 </body>
 </html>
