@@ -138,6 +138,9 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .am svg{width:14px;height:14px}
 .sheet .row .pill{min-height:34px;font-size:14px;padding:0 11px}.sheet .row .pill svg{width:15px;height:15px}
 .week{margin-top:10px}
+#cl{margin-top:12px}.cmt{display:flex;gap:8px;align-items:flex-start;border-top:1.5px dashed rgba(29,26,24,.4);padding:7px 2px}
+.cmt p{flex:1;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.cmt .link{font-size:13px;flex:none;color:var(--ink)}
+#cf{margin-top:6px}#cf .fr input{flex:1;width:auto;min-width:0;margin:0}
 .wk{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:calc(7px + env(safe-area-inset-top)) 0 7px;background:var(--red);color:var(--paper);font:900 15px/1.3 "Gothic A1",sans-serif}
 .wk b{flex:none;background:var(--ink);padding:3px 9px;border-radius:9px 5px 10px 6px}
 .wk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -203,14 +206,14 @@ const failed=()=>{app.innerHTML='<div class="top"><button class="oval" data-a="h
 const welNames=(l,k,t)=>{const x=l.filter(w=>w.kind===k);return x.length?`<h3 class="${k==='up'?'up':''}">${t}</h3><div class="names">${x.map(w=>`<span class="${k==='up'?'u':''}">${esc(w.name)}</span>`).join('')}</div>`:''};
 /* wall */
 async function tick(b,l,v){
-  let ok=true;try{const r=await rpc('gr_list',{p_slug:b,p_dev:dev,p_pw:l?null:pw});let wk=[],ex=[[],[]];if(b==='worship')[wk,...ex]=await Promise.all([rpc('gr_weeks_list',{}),rpc('gr_home',{p_pw:null}).catch(()=>homeRows),rpc('gr_welcome_list',{}).catch(()=>[])]);const pl=await rpc('gr_photo_list',{p_slug:b,p_dev:dev}).catch(()=>null);if(v!==view)return;weeks=wk;if(Array.isArray(pl))ph=new Map(pl.map(x=>[x.id,x.v]));if(b==='worship'){homeRows=ex[0];wel=Array.isArray(ex[1])?ex[1]:[]}
+  let ok=true;try{const r=await rpc('gr_list',{p_slug:b,p_dev:dev,p_pw:l?null:pw});let wk=[],ex=[[],[]];if(b==='worship')[wk,...ex]=await Promise.all([rpc('gr_weeks_list',{}),rpc('gr_home',{p_pw:null}).catch(()=>homeRows),rpc('gr_welcome_list',{}).catch(()=>[])]);const pl=await rpc('gr_photo_list',{p_slug:b,p_dev:dev}).catch(()=>null);const cl=b==='free'?await rpc('gr_comment_list',{p_slug:b,p_dev:dev}).catch(()=>null):[];if(v!==view)return;weeks=wk;if(Array.isArray(cl))setComments(cl);if(Array.isArray(pl))ph=new Map(pl.map(x=>[x.id,x.v]));if(b==='worship'){homeRows=ex[0];wel=Array.isArray(ex[1])?ex[1]:[]}
     if(!r){app.innerHTML='<div class="top"><button class="oval" data-a="home">JUTRO</button></div><p class="none">이 공간을 찾을 수 없어요. <button class="link" data-a="home">처음으로</button></p>';return}
-    const s=JSON.stringify([r,wk,ex,weekOf(Date.now()),[...ph]]);if(s!==last){last=s;data=r;l?live():board()}}
+    const s=JSON.stringify([r,wk,ex,weekOf(Date.now()),[...ph],[...cm]]);if(s!==last){last=s;data=r;l?live():board();drawComments()}}
   catch(e){if(v!==view)return;if(e.message==='bad password'){pw=null;ls.del('pw')}else if(!data){ok=false;failed()}}
   clearTimeout(timer);if(ok)timer=setTimeout(function again(){document.hidden?timer=setTimeout(again,3000):tick(b,l,v)},l?4000:9000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)refresh()});
 const refresh=()=>{const q=new URLSearchParams(location.search);return tick(q.get('b')||'worship',q.has('live'),view)};
-let ph=new Map();const pcache=new Map();
+let ph=new Map(),cm=new Map();const pcache=new Map();
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const im=e.target,id=im.dataset.ph,k=id+':'+ph.get(id);io.unobserve(im);
   if(!pcache.has(k))pcache.set(k,rpc('gr_photo',{p_id:id,p_dev:dev}).catch(()=>{pcache.delete(k);return null}));const d=await pcache.get(k);if(d)im.src=d}),{rootMargin:'500px'});
 new MutationObserver(()=>document.querySelectorAll('img[data-ph]:not([data-w])').forEach(i=>{i.dataset.w=1;io.observe(i)})).observe(document.body,{childList:true,subtree:true});
@@ -260,7 +263,14 @@ const THUMB='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke=
 function reacts(p,c){const id=esc(p.id);
   if(data.board.kind!=='free')return `<button class="${c} ${p.amened?'on':''}" data-a="amen" data-id="${id}" aria-pressed="${!!p.amened}">아멘 ${p.amens||''}</button>`;
   return [[1,'좋아요',p.amens],[-1,'싫어요',p.downs]].map(([v,t,n])=>`<button class="${c} th ${p.my===v?'on':''}" data-a="react" data-v="${v}" data-id="${id}" aria-label="${t}" aria-pressed="${p.my===v}">${v<0?'<span class="dn">'+THUMB+'</span>':THUMB}${n?' '+n:''}</button>`).join('')}
-const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}${ph.has(p.id)?`<img class="ph" data-ph="${esc(p.id)}" alt="">`:''}${p.body?`<p>${esc(p.body)}</p>`:''}<footer><span>${esc(p.name)}</span><b class="rs">${reacts(p,'am')}</b></footer></div>`;
+const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.size&&!seen.has(p.id)?'pop':''}" tabindex="0" role="button" data-a="read" data-id="${esc(p.id)}" style="--c:${C[p.color]||C[0]};--t:${(parseInt(p.id.slice(0,2),16)%5-2)*.55}deg">${p.secret?'<span class="lab">쌤들만</span>':''}${p.hidden?'<span class="lab">숨김</span>':''}${ph.has(p.id)?`<img class="ph" data-ph="${esc(p.id)}" alt="">`:''}${p.body?`<p>${esc(p.body)}</p>`:''}<footer><span>${esc(p.name)}</span><b class="rs">${cbtn(p)}${reacts(p,'am')}</b></footer></div>`;
+/* comments: free board only */
+function setComments(l){cm=new Map();for(const c of l){cm.has(c.post)?cm.get(c.post).push(c):cm.set(c.post,[c])}}
+const cbtn=p=>data.board.kind==='free'?`<button class="am" data-a="read" data-id="${esc(p.id)}">댓글${cm.has(p.id)?' '+cm.get(p.id).length:''}</button>`:'';
+function drawComments(){const box=document.getElementById('cl');if(!box)return;const id=box.dataset.post,l=cm.get(id)||[];
+  const h=l.map(c=>`<div class="cmt"><p>${c.name?`<b>${esc(c.name)}</b> `:''}${esc(c.body)}</p>${c.mine?`<button type="button" class="link" data-a="cdel" data-id="${esc(id)}" data-cid="${esc(c.id)}">지우기</button>`:''}</div>`).join('');
+  if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
+async function reloadComments(){setComments(await rpc('gr_comment_list',{p_slug:data.board.slug,p_dev:dev}));last='';drawComments();if(!document.body.classList.contains('live'))board()}
 function masonry(box,list,w){const n=Math.max(1,Math.min(6,Math.floor((box.clientWidth+14)/w))),cs=Array.from({length:n},()=>{const d=document.createElement('div');d.className='col';box.append(d);return d});
   for(const p of list){const c=cs.reduce((a,x)=>x.offsetHeight<a.offsetHeight?x:a);c.insertAdjacentHTML('beforeend',noteHtml(p))}}
 function board(){
@@ -344,8 +354,12 @@ function write(p){
       ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':'Catch! 붙었어요');last='';await refresh()}
     catch(x){$('we').textContent=say(x);$('we').hidden=false;g.disabled=false}};
   body.focus()}
-function read(p){sheet(`${bar(p.section==='feedback'?'피드백':'한 장')}${p.secret?'<span class="lab">쌤들만</span>':''}${ph.has(p.id)?`<img class="phf" data-ph="${esc(p.id)}" alt="첨부한 사진">`:''}<p class="full">${esc(p.body)}</p><p>${p.name?esc(p.name)+' · ':''}${day(p.at)}</p>
-  <div class="row" style="margin:14px 0 0">${reacts(p,'pill')}${p.mine&&data.board.open?`<button class="pill" data-a="edit" data-id="${esc(p.id)}">고치기</button>`:''}${p.mine?`<button class="pill" data-a="del" data-id="${esc(p.id)}">지우기</button>`:''}</div>`,C[p.color])}
+function read(p){const old=document.getElementById('ci'),draft=old&&old.dataset.post===p.id?old.value:'';sheet(`${bar(p.section==='feedback'?'피드백':'한 장')}${p.secret?'<span class="lab">쌤들만</span>':''}${ph.has(p.id)?`<img class="phf" data-ph="${esc(p.id)}" alt="첨부한 사진">`:''}<p class="full">${esc(p.body)}</p><p>${p.name?esc(p.name)+' · ':''}${day(p.at)}</p>
+  <div class="row" style="margin:14px 0 0">${reacts(p,'pill')}${p.mine&&data.board.open?`<button class="pill" data-a="edit" data-id="${esc(p.id)}">고치기</button>`:''}${p.mine?`<button class="pill" data-a="del" data-id="${esc(p.id)}">지우기</button>`:''}</div>${data.board.kind==='free'?`<div id="cl" data-post="${esc(p.id)}"></div>${data.board.open?`<form id="cf"><input id="cn" maxlength="20" autocomplete="off" aria-label="이름 (안 써도 돼요)" placeholder="이름 (선택)" value="${esc(ls.get('name'))}"><div class="fr"><input id="ci" data-post="${esc(p.id)}" maxlength="300" autocomplete="off" aria-label="댓글" placeholder="댓글 쓰기"><button class="pill" id="cg">달기</button></div><p class="err" id="ce" hidden></p></form>`:''}`:''}`,C[p.color]);
+  drawComments();const f=document.getElementById('cf');if(!f)return;const $=i=>document.getElementById(i),ci=$('ci');ci.value=draft;
+  f.onsubmit=async e=>{e.preventDefault();const g=$('cg'),m=$('ce'),n=$('cn').value.trim();if(g.disabled||!ci.value.trim())return;g.disabled=true;m.hidden=true;
+    try{await rpc('gr_comment_add',{p_id:p.id,p_dev:dev,p_name:n,p_body:ci.value});ci.value='';ls.set('name',n);await reloadComments()}
+    catch(x){m.textContent=say(x);m.hidden=false}g.disabled=false}}
 /* QR */
 const qrOf=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q};
 function qrSvg(t){const q=qrOf(t),n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="들어오는 QR 코드" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`}
@@ -369,6 +383,7 @@ const A={home:()=>go(''),retry:()=>route(),open:t=>go(t.dataset.b),close:closePo
   amen:async(t,p)=>{t.disabled=true;try{const on=await rpc('gr_amen',{p_id:p.id,p_dev:dev});p.amens+=on===p.amened?0:on?1:-1;p.amened=on;last='';const open=pop.innerHTML;if(document.body.classList.contains('live'))live();else board();if(open)read(p)}catch(e){toast(say(e));t.disabled=false}},
   react:async(t,p)=>{t.disabled=true;try{const v=await rpc('gr_react',{p_id:p.id,p_dev:dev,p_v:+t.dataset.v});
     p.amens+=(v===1)-(p.my===1);p.downs+=(v===-1)-(p.my===-1);p.my=v;p.amened=v===1;last='';const open=pop.innerHTML;if(document.body.classList.contains('live'))live();else board();if(open)read(p)}catch(e){toast(say(e));t.disabled=false}},
+  cdel:async(t)=>{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='정말 지울까요?';return}t.disabled=true;try{await rpc('gr_comment_delete',{p_id:t.dataset.cid,p_dev:dev});await reloadComments()}catch(e){toast(say(e));t.disabled=false}},
   del:async(t,p)=>{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='정말 지울까요?';return}t.disabled=true;try{await rpc('gr_delete',{p_id:p.id,p_dev:dev});closePop();toast('지웠어요');last='';refresh()}catch(e){toast(say(e));t.disabled=false}}};
 const act=t=>{const p=t.dataset.id&&data?data.posts.find(x=>x.id===t.dataset.id):null;if(t.dataset.id&&!p)return;A[t.dataset.a]?.(t,p)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t)});
