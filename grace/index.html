@@ -279,7 +279,7 @@ function board(){
 /* home: this week's sermon on top, write right there, then this week's notes, then past weeks */
 function skeleton(){
   let d={};try{d=JSON.parse(ls.get('draft_worship')||'{}')}catch(e){}
-  app.innerHTML=`<div class="top"><span class="oval">JUTRO</span><span class="sp"></span><button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="">QR</button></div>
+  app.innerHTML=`<div class="top"><a class="oval" href="../park/" aria-label="JUTRO PARK App으로" style="text-decoration:none">JUTRO</a><span class="sp"></span><button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="">QR</button></div>
   <div id="main"><header class="mh"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1></header>
   <nav class="tabs" id="tabs"></nav>
   <section class="now"><p id="wd"></p><h2 id="wt"></h2>
