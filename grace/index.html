@@ -13,10 +13,10 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Gochi+Hand&family=Gothic+A1:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#b40b18;--deep:#7d0610;--ink:#1d1a18;--paper:#fbf8f0;--green:#14803c;
---big:"Black Han Sans","Apple SD Gothic Neo",sans-serif;--ko:Gaegu,"Apple SD Gothic Neo",sans-serif;--r:255px 18px 225px 18px/18px 225px 18px 255px;
+--big:"Black Han Sans","Gothic A1","Apple SD Gothic Neo",sans-serif;--ko:Gaegu,"Apple SD Gothic Neo",sans-serif;--r:255px 18px 225px 18px/18px 225px 18px 255px;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--red)}
@@ -63,6 +63,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .wel{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink);border-radius:16px 28px 14px 24px;padding:18px 20px;margin-top:22px}
 .wel h2{font:400 30px/1.1 var(--big)}.wel h3{font:400 20px/1.2 var(--big);margin:14px 0 6px;color:var(--green)}.wel h3.up{color:var(--red)}
 .names{display:flex;flex-wrap:wrap;gap:8px}.names span{background:#f6b3cf;border:2px solid var(--ink);border-radius:18px 9px 16px 10px;padding:5px 14px;font-size:22px}.names span.u{background:#97d3a2}
+.hero h1,.hero p{font-family:"Gothic A1","Apple SD Gothic Neo",sans-serif}.hero h1{font-weight:900;letter-spacing:-.02em}.hero p{font-weight:700}.toast{font-family:"Gothic A1",sans-serif}
 /* wall */
 .bh{color:var(--paper);padding:8px 0 14px}
 .bh h1{font:400 clamp(36px,9vw,60px)/1.05 var(--big);text-shadow:3px 4px 0 var(--ink);overflow-wrap:anywhere}
@@ -262,8 +263,8 @@ const qrOf=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q};
 function qrSvg(t){const q=qrOf(t),n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="들어오는 QR 코드" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`}
 function qrSheet(b,title){const u=urlOf(b);sheet(`${bar(title)}<p style="text-align:center">찍고 들어와서 한 장 붙여요</p><div class="qr">${qrSvg(u)}</div><div class="row" style="justify-content:center;margin:16px 0 4px"><button class="pill" data-a="png" data-b="${esc(b)}" data-t="${esc(title)}">QR 그림 저장</button><button class="pill" data-a="copy" data-u="${esc(u)}">주소 복사</button></div>`)}
 async function png(b,title){
-  const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d'),im=new Image();im.src=window.LABEL;await im.decode().catch(()=>{});await document.fonts.load('80px "Black Han Sans"',title).catch(()=>{});await document.fonts.load('700 48px Gaegu','폰으로찍고은혜한장붙여요').catch(()=>{});
-  x.fillStyle='#b40b18';x.fillRect(0,0,1080,1440);x.drawImage(im,350,50,380,421);x.textAlign='center';x.fillStyle='#fbf8f0';let f=92;do{x.font=`${f}px "Black Han Sans",sans-serif`;f-=4}while(x.measureText(title).width>960&&f>30);x.fillText(title,540,590);
+  const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d'),im=new Image();im.src=window.LABEL;await im.decode().catch(()=>{});await document.fonts.load('900 80px "Gothic A1"',title).catch(()=>{});await document.fonts.load('700 48px Gaegu','폰으로찍고은혜한장붙여요').catch(()=>{});
+  x.fillStyle='#b40b18';x.fillRect(0,0,1080,1440);x.drawImage(im,350,50,380,421);x.textAlign='center';x.fillStyle='#fbf8f0';let f=92;do{x.font=`900 ${f}px "Gothic A1",sans-serif`;f-=4}while(x.measureText(title).width>960&&f>30);x.fillText(title,540,590);
   x.fillStyle='#1d1a18';x.beginPath();x.roundRect(232,662,640,640,36);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(220,650,640,640,36);x.fill();
   const q=qrOf(urlOf(b)),n=q.getModuleCount(),s=Math.floor(560/n),o=540-s*n/2,oy=970-s*n/2;x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(o+k*s,oy+r*s,s,s);
   x.fillStyle='#fbf8f0';x.font='700 50px Gaegu,sans-serif';x.fillText('폰으로 찍고, 은혜 한 장 붙여요',540,1384);
