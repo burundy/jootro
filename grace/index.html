@@ -64,6 +64,22 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .wel h2{font:400 30px/1.1 var(--big)}.wel h3{font:400 20px/1.2 var(--big);margin:14px 0 6px;color:var(--green)}.wel h3.up{color:var(--red)}
 .names{display:flex;flex-wrap:wrap;gap:8px}.names span{background:#f6b3cf;border:2px solid var(--ink);border-radius:18px 9px 16px 10px;padding:5px 14px;font-size:22px}.names span.u{background:#97d3a2}
 .hero h1,.hero p{font-family:"Gothic A1","Apple SD Gothic Neo",sans-serif}.hero h1{font-weight:900;letter-spacing:-.02em}.hero p{font-weight:700}.toast{font-family:"Gothic A1",sans-serif}
+/* home */
+#main{max-width:640px;margin:0 auto}
+.mh{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--paper);padding:6px 0 14px}
+.mh img{width:92px;height:auto;transform:rotate(-5deg);filter:drop-shadow(4px 5px 0 rgba(0,0,0,.3))}
+.mh h1{font:900 clamp(34px,10vw,52px)/1 "Gothic A1",sans-serif;text-shadow:3px 4px 0 var(--ink)}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:2px 4px 10px;margin-bottom:8px}.tabs button{flex:none}.tabs .free{background:#8ec9ee}
+.now{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink);border-radius:24px 14px 26px 16px;padding:18px}
+.now>p{font-size:18px;color:var(--red)}.now>h2{font:900 clamp(27px,7.5vw,40px)/1.2 "Gothic A1",sans-serif;margin:2px 0 8px;overflow-wrap:anywhere;word-break:keep-all}
+.now label{display:block;margin-top:8px;font-size:18px}
+.now input,.now textarea{display:block;width:100%;margin-top:4px;background:#fff;border:2.5px solid var(--ink);border-radius:14px 9px 16px 10px;padding:10px 13px;font-size:20px;min-height:48px}
+.now textarea{min-height:120px;resize:vertical;font-size:21px}
+.now :focus-visible{outline-color:var(--ink)}
+.list{display:grid;gap:16px;margin-top:18px}.list .note{transform:none}.list .note p{-webkit-line-clamp:unset;display:block}
+.wk{display:table;margin:26px 0 0;background:var(--ink);color:var(--paper);font:900 19px/1.35 "Gothic A1",sans-serif;padding:8px 14px;border-radius:12px 7px 13px 8px}
+.empty{color:var(--paper);opacity:.75;font-size:18px;margin-top:8px}
+#tw .none{margin-top:18px}
 /* wall */
 .bh{color:var(--paper);padding:8px 0 14px}
 .bh h1{font:400 clamp(36px,9vw,60px)/1.05 var(--big);text-shadow:3px 4px 0 var(--ink);overflow-wrap:anywhere}
@@ -135,7 +151,7 @@ const PROMPTS={worship:['마음에 남은 한 문장','감사한 것','하나님
 const mem={};
 const ls={get(k){try{return localStorage.getItem('gr_'+k)??mem[k]??''}catch(e){return mem[k]??''}},set(k,v){mem[k]=v;try{localStorage.setItem('gr_'+k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem('gr_'+k)}catch(e){}}};
 let dev=ls.get('dev');if(dev.length<16){dev=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('dev',dev)}
-let pw=ls.get('pw')||null,view=0,timer=null,data=null,weeks=[],last='',sec='grace',homeRows=[],seen=new Set();
+ls.del('pw');const pw=null;let view=0,timer=null,data=null,weeks=[],wel=[],last='',sec='grace',homeRows=[],seen=new Set();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function rpc(f,a){const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});
   const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'network');return j}
@@ -147,51 +163,25 @@ const day=ts=>{const d=new Date(ts),w=d.getDay();return `${d.getMonth()+1}월 ${
 const ymd=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const short=k=>`${+k.slice(5,7)}.${+k.slice(8)}`;
 /* a post belongs to the latest titled week on or before its date (within 6 days), else to that week's Sunday */
-function weekOf(ts){const k=ymd(ts),w=weeks.find(x=>x.d<=k);if(w&&(new Date(k)-new Date(w.d))/864e5<=6)return w.d;const d=new Date(ts);d.setDate(d.getDate()-d.getDay());return ymd(d)}
+function weekOf(ts){const k=ymd(ts),w=weeks.find(x=>x.d<=k);if(w&&(new Date(k)-new Date(w.d))/864e5<=7)return w.d;const d=new Date(ts);d.setDate(d.getDate()-d.getDay());return ymd(d)}
 const weekName=k=>{const w=weeks.find(x=>x.d===k);return short(k)+(w?' “'+w.title+'”':' 주일')};
 const urlOf=(b,l)=>location.origin+location.pathname+(b?'?b='+b+(l?'&live=1':''):'');
 const go=(b,l)=>{history.pushState(null,'',urlOf(b,l));route()};
 addEventListener('popstate',()=>{closePop();route()});
 function route(){view++;clearTimeout(timer);last='';data=null;seen=new Set();sec='grace';const q=new URLSearchParams(location.search),b=q.get('b'),l=q.has('live');
-  document.body.classList.toggle('live',!!(b&&l));for(const e of[document.body,document.documentElement])e.classList.toggle('fn',b==='free');scrollTo(0,0);b?tick(b,l,view):home(view)}
+  document.body.classList.toggle('live',!!(b&&l));for(const e of[document.body,document.documentElement])e.classList.toggle('fn',b==='free');scrollTo(0,0);tick(b||'worship',l,view)}
 const failed=()=>{app.innerHTML='<div class="top"><button class="oval" data-a="home">JUTRO</button></div><p class="none">연결이 안 됐어요. 인터넷을 확인한 뒤 <button class="link" data-a="retry">다시 불러오기</button></p>'};
 
-/* home */
-async function home(v){
-  let rows,wel=[];try{[rows,wel]=await Promise.all([rpc('gr_home',{p_pw:pw}),rpc('gr_welcome_list',{}).catch(()=>[])])}catch(e){if(e.message==='bad password'){pw=null;ls.del('pw');return home(v)}if(v===view)failed();return}
-  if(v!==view)return;homeRows=rows;document.title='은혜 Catch! · JUTRO';
-  const f=k=>rows.find(r=>r.kind===k)||{count:0,descr:'',title:''},w=f('worship'),n=f('free'),ev=rows.filter(r=>r.kind==='event'),cnt=c=>c?c+'장 붙어 있어요':'첫 장을 기다리고 있어요';
-  app.innerHTML=`<div class="top"><span class="oval">JUTRO</span><span class="sp"></span><button class="link" data-a="teacher">${pw?'쌤 모드 끄기':'쌤'}</button><button class="pill" data-a="qr" data-b="">QR</button></div>
-  <header class="hero"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1><p>오늘 받은 은혜, 놓치지 말고 Catch!</p></header>
-  <div class="main"><section class="card w"><h2>${esc(w.title)}</h2><p>${esc(w.descr)}</p><button class="go" data-a="quick">지금 은혜 붙이기</button><button class="x" style="margin-top:12px" data-a="open" data-b="worship">붙은 은혜 보기 · ${w.count}장</button></section>
-  <button class="card f" data-a="open" data-b="free"><h2>${esc(n.title)}</h2><p>${esc(n.descr)}</p><small>${cnt(n.count)}</small></button></div>
-  ${wel.length||pw?`<section class="wel"><h2>이번 주 환영해요</h2>${welNames(wel,'new','처음 온 친구')}${welNames(wel,'up','등반한 친구')}${wel.length?'':'<p>아직 올린 이름이 없어요.</p>'}${pw?'<button class="go" data-a="welcome">이름 올리기 · 내리기</button>':''}</section>`:''}
-  <h2 class="sec">행사 공간${pw?'<button class="pill" data-a="newev">+ 새 행사</button>':''}</h2>
-  ${ev.length?'<div class="evs">'+ev.map(e=>{const d=e.date?new Date(e.date+'T00:00'):null;return `<button class="ev${e.hidden?' off':''}" data-a="open" data-b="${esc(e.slug)}"><i>${d?`${d.getMonth()+1}.${d.getDate()}<s>${W[d.getDay()]}</s>`:'행사'}</i><span><b>${esc(e.title)}</b><small>${e.hidden?'숨긴 공간 · ':''}${e.open?'':'마감 · '}${cnt(e.count)}</small></span></button>`}).join('')+'</div>'
-   :`<p class="none">${pw?'‘+ 새 행사’를 누르면 행사 이름으로 공간이 하나 생겨요.':'행사가 열리면 여기에 공간이 생겨요.'}</p>`}`;
-}
-
 const welNames=(l,k,t)=>{const x=l.filter(w=>w.kind===k);return x.length?`<h3 class="${k==='up'?'up':''}">${t}</h3><div class="names">${x.map(w=>`<span class="${k==='up'?'u':''}">${esc(w.name)}</span>`).join('')}</div>`:''};
-async function welForm(){
-  let cand,cur;try{[cand,cur]=await Promise.all([rpc('gr_welcome_candidates',{p_pw:pw}),rpc('gr_welcome_list',{})])}catch(e){toast(say(e));return}
-  const lab=k=>k==='up'?'등반':'새신자',rest=cand.filter(c=>!cur.some(w=>w.kind===c.kind&&w.name===c.name));
-  const el=sheet(`${bar('이번 주 환영 명단')}<p>여기 올린 이름은 QR로 들어온 누구나 볼 수 있어요.</p>
-  ${cur.length?'<label>지금 올라간 이름 (누르면 내려요)</label><div class="chips">'+cur.map(w=>`<button type="button" class="chip on" data-rm="${esc(w.id)}">${lab(w.kind)} · ${esc(w.name)} ✕</button>`).join('')+'</div>':''}
-  <label>출석부에서 찾은 친구 (올릴 친구만 누르세요)</label><div class="chips">${rest.length?rest.map(c=>`<button type="button" class="chip" data-k="${c.kind}" data-n="${esc(c.name)}">${lab(c.kind)} · ${esc(c.name)}</button>`).join(''):'<span>지금은 없어요.</span>'}</div>
-  <form id="mf"><label for="mn">직접 적기</label><input id="mn" maxlength="20" autocomplete="off"><div class="chips" style="margin-top:8px"><button class="chip" value="new">새신자로 올리기</button><button class="chip" value="up">등반으로 올리기</button></div></form>`);
-  let busy=false;const run=async(f,a)=>{if(busy)return;busy=true;try{await rpc(f,{p_pw:pw,...a});await welForm();home(view)}catch(x){busy=false;toast(say(x))}};
-  el.addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),n=e.target.closest('[data-n]');if(r)run('gr_welcome_remove',{p_id:r.dataset.rm});else if(n)run('gr_welcome_add',{p_kind:n.dataset.k,p_name:n.dataset.n})});
-  el.querySelector('#mf').onsubmit=e=>{e.preventDefault();const v=el.querySelector('#mn').value.trim(),k=e.submitter&&e.submitter.value;if(v&&k)run('gr_welcome_add',{p_kind:k,p_name:v})}}
-
 /* wall */
 async function tick(b,l,v){
-  let ok=true;try{const r=await rpc('gr_list',{p_slug:b,p_dev:dev,p_pw:l?null:pw});const wk=b==='worship'?await rpc('gr_weeks_list',{}):[];if(v!==view)return;weeks=wk;
+  let ok=true;try{const r=await rpc('gr_list',{p_slug:b,p_dev:dev,p_pw:l?null:pw});let wk=[],ex=[[],[]];if(b==='worship')[wk,...ex]=await Promise.all([rpc('gr_weeks_list',{}),rpc('gr_home',{p_pw:null}).catch(()=>homeRows),rpc('gr_welcome_list',{}).catch(()=>[])]);if(v!==view)return;weeks=wk;if(b==='worship'){homeRows=ex[0];wel=Array.isArray(ex[1])?ex[1]:[]}
     if(!r){app.innerHTML='<div class="top"><button class="oval" data-a="home">JUTRO</button></div><p class="none">이 공간을 찾을 수 없어요. <button class="link" data-a="home">처음으로</button></p>';return}
-    const s=JSON.stringify([r,wk]);if(s!==last){last=s;data=r;l?live():board()}}
+    const s=JSON.stringify([r,wk,ex,weekOf(Date.now())]);if(s!==last){last=s;data=r;l?live():board()}}
   catch(e){if(v!==view)return;if(e.message==='bad password'){pw=null;ls.del('pw')}else if(!data){ok=false;failed()}}
   clearTimeout(timer);if(ok)timer=setTimeout(function again(){document.hidden?timer=setTimeout(again,3000):tick(b,l,v)},l?4000:9000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)refresh()});
-const refresh=()=>{const q=new URLSearchParams(location.search);if(q.get('b'))return tick(q.get('b'),q.has('live'),view)};
+const refresh=()=>{const q=new URLSearchParams(location.search);return tick(q.get('b')||'worship',q.has('live'),view)};
 const THUMB='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h4v11H3zM7 11l4-8c2 0 3 1.5 2.500 3.500L13 9h6c1.500 0 2.300 1.300 2 2.700l-1.600 7.300c-.3 1.200-1.200 2-2.400 2H7"/></svg>';
 /* free board: thumbs up / down. every other board: 아멘 */
 function reacts(p,c){const id=esc(p.id);
@@ -201,16 +191,51 @@ const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.siz
 function masonry(box,list,w){const n=Math.max(1,Math.min(6,Math.floor((box.clientWidth+14)/w))),cs=Array.from({length:n},()=>{const d=document.createElement('div');d.className='col';box.append(d);return d});
   for(const p of list){const c=cs.reduce((a,x)=>x.offsetHeight<a.offsetHeight?x:a);c.insertAdjacentHTML('beforeend',noteHtml(p))}}
 function board(){
+  if(data.board.slug==='worship')return main();
   const {board:b,posts}=data,ev=b.kind==='event';document.title=b.title+' · 은혜 Catch!';
   const list=ev?posts.filter(p=>p.section===sec):posts,n=s=>posts.filter(p=>p.section===s).length;
-  app.innerHTML=`<div class="top"><button class="oval" data-a="home" aria-label="처음으로">JUTRO</button><span class="sp"></span>${pw&&ev?'<button class="link" data-a="editev">공간 설정</button>':''}<button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="${esc(b.slug)}">QR</button></div>
+  app.innerHTML=`<div class="top"><button class="oval" data-a="home" aria-label="처음으로">JUTRO</button><span class="sp"></span><button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="${esc(b.slug)}">QR</button></div>
   <header class="bh"><h1>${esc(b.title)}</h1><p>${b.date?day(b.date+'T00:00')+(b.descr?' · ':''):''}${esc(b.descr)}</p></header>
   ${ev?`<div class="row"><button class="pill ${sec==='grace'?'on':''}" data-a="sec" data-s="grace">은혜 ${n('grace')}</button><button class="pill ${sec==='feedback'?'on':''}" data-a="sec" data-s="feedback">피드백 ${n('feedback')}</button></div>`:''}
-  ${b.kind==='worship'&&pw?'<div class="row"><button class="pill" data-a="week">이번 주 말씀 제목</button></div>':''}<div id="walls"></div>${b.open?`<button class="fab" data-a="write">${sec==='feedback'?'피드백 붙이기':b.kind==='free'?'아무거나 붙이기':'은혜 붙이기'}</button>`:''}`;
+  <div id="walls"></div>${b.open?`<button class="fab" data-a="write">${sec==='feedback'?'피드백 붙이기':b.kind==='free'?'아무거나 붙이기':'은혜 붙이기'}</button>`:''}`;
   const ws=document.getElementById('walls');
   if(!list.length)ws.innerHTML=`<p class="none">${b.open?'아직 비어 있어요. 첫 장을 붙여 보세요!':'글쓰기가 마감된 공간이에요.'}</p>`;
   const groups=new Map();for(const p of list){const k=b.kind==='worship'?weekOf(p.at):'';groups.has(k)?groups.get(k).push(p):groups.set(k,[p])}
   for(const[k,g]of groups){if(k)ws.insertAdjacentHTML('beforeend',`<h2 class="day">${esc(weekName(k))}</h2>`);const d=document.createElement('div');d.className='wall';ws.append(d);masonry(d,g,innerWidth<700?172:264)}
+  seen=new Set([...posts.map(p=>p.id),'-'])}
+/* home: this week's sermon on top, write right there, then this week's notes, then past weeks */
+function skeleton(){
+  let d={};try{d=JSON.parse(ls.get('draft_worship')||'{}')}catch(e){}
+  app.innerHTML=`<div class="top"><span class="oval">JUTRO</span><span class="sp"></span><button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="">QR</button></div>
+  <div id="main"><header class="mh"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1></header>
+  <nav class="tabs" id="tabs"></nav>
+  <section class="now"><p id="wd"></p><h2 id="wt"></h2>
+   <form id="qf"><label for="qb">말씀 듣고 받은 은혜</label><textarea id="qb" maxlength="1500" placeholder="오늘 나에게 찾아온 하나님의 말씀은?">${esc(d.body||'')}</textarea>
+   <label for="qn">이름 (안 써도 돼요)</label><input id="qn" maxlength="20" autocomplete="off" value="${esc(ls.get('name'))}">
+   <p class="err" id="qe" hidden></p><button class="go" id="qg">붙이기</button></form></section>
+  <div id="tw"></div><div id="wl"></div><div id="past"></div></div>`;
+  const body=document.getElementById('qb');body.oninput=()=>ls.set('draft_worship',JSON.stringify({title:d.title||'',body:body.value}));
+  document.getElementById('qf').onsubmit=async e=>{e.preventDefault();const g=document.getElementById('qg'),m=document.getElementById('qe'),n=document.getElementById('qn').value.trim();if(g.disabled)return;
+    if(!body.value.trim()){m.textContent=MSG.empty;m.hidden=false;return}g.disabled=true;m.hidden=true;
+    try{await rpc('gr_save',{p_id:null,p_slug:'worship',p_dev:dev,p_section:'grace',p_title:'',p_body:body.value,p_name:n,p_color:Math.floor(Math.random()*6),p_shape:Math.floor(Math.random()*4),p_secret:false});
+      body.value='';body.blur();ls.set('name',n);ls.del('draft_worship');toast('Catch! 붙었어요');last='';await refresh()}
+    catch(x){m.textContent=say(x);m.hidden=false}g.disabled=false}}
+function main(){
+  const {board:b,posts}=data;document.title='은혜 Catch! · JUTRO';
+  if(!document.getElementById('main'))skeleton();
+  const $=i=>document.getElementById(i),k=weekOf(Date.now()),w=weeks.find(x=>x.d===k);
+  $('wd').textContent=+k.slice(5,7)+'월 '+(+k.slice(8))+'일 '+(W[new Date(k+'T00:00').getDay()]==='일'?'주일 말씀':'말씀');
+  $('wt').textContent=w?'“'+w.title+'”':'이번 주 말씀';$('qf').hidden=!b.open;
+  const free=homeRows.find(r=>r.slug==='free'),ev=homeRows.filter(r=>r.kind==='event');
+  $('tabs').innerHTML=`<button class="pill free" data-a="open" data-b="free">주트로 프리노트${free&&free.count?' '+free.count:''}</button>`+ev.map(e=>`<button class="pill" data-a="open" data-b="${esc(e.slug)}">${esc(e.title)}</button>`).join('');
+  $('wl').innerHTML=wel.length?`<section class="wel"><h2>이번 주 환영해요</h2>${welNames(wel,'new','처음 온 친구')}${welNames(wel,'up','등반한 친구')}</section>`:'';
+  const by=new Map();for(const p of posts){const x=weekOf(p.at);by.has(x)?by.get(x).push(p):by.set(x,[p])}
+  const list=(el,g)=>{const d=document.createElement('div');d.className='list';d.innerHTML=g.map(noteHtml).join('');el.append(d)};
+  const tw=$('tw');tw.innerHTML='';const cur=by.get(k)||[];
+  if(cur.length)list(tw,cur);else tw.innerHTML='<p class="none">이번 주 첫 은혜를 기다리고 있어요.</p>';
+  const past=$('past'),keys=[...new Set([...by.keys(),...weeks.map(x=>x.d)])].filter(x=>x<k).sort().reverse();
+  past.innerHTML=keys.length?'<h2 class="sec">지난 기록</h2>':'';
+  for(const x of keys){past.insertAdjacentHTML('beforeend',`<h3 class="wk">${esc(weekName(x))}</h3>`);if(by.get(x))list(past,by.get(x));else past.insertAdjacentHTML('beforeend','<p class="empty">남긴 기록이 없어요</p>')}
   seen=new Set([...posts.map(p=>p.id),'-'])}
 function live(){
   const {board:b,posts}=data,t=weekOf(Date.now()),list=(b.kind==='worship'?posts.filter(p=>weekOf(p.at)===t):posts.filter(p=>p.section==='grace')).filter(p=>!p.secret).slice(0,40);
@@ -233,7 +258,6 @@ function write(p){
    <label for="wb" id="wl">내용</label><textarea id="wb" maxlength="1500" required>${esc(p?p.body:d.body||'')}</textarea>
    <label for="wn">이름이나 별명 (안 써도 돼요)</label><input id="wn" maxlength="20" autocomplete="off" value="${esc(p?p.name:ls.get('name'))}">
    <div class="sws" id="cs">${C.map((c,i)=>`<button type="button" class="sw" data-c="${i}" style="background:${c}" aria-label="메모지 색 ${i+1}"></button>`).join('')}</div>
-   <label class="ck"><input type="checkbox" id="wx" ${p&&p.secret?'checked':''}> 쌤들만 볼 수 있게 붙이기</label>
    <p class="err" id="we" hidden></p><button class="go" id="wg">${p?'고치기':'붙이기'}</button></form>`,C[s.color]);
   const $=i=>el.querySelector('#'+i),body=$('wb');
   const paint=()=>{const pr=PROMPTS[ev?s.section:b.kind]||[];$('ps').innerHTML=pr.map(t=>`<button type="button" class="chip ${t===s.title?'on':''}" data-t="${t}">${t}</button>`).join('');$('wl').textContent=s.title||'내용';el.style.setProperty('--c',C[s.color]);
@@ -241,30 +265,12 @@ function write(p){
   const keep=()=>{if(!p)ls.set(dk,JSON.stringify({title:s.title,body:body.value}))};body.oninput=keep;
   el.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-c],[data-s]');if(!t)return;if(t.dataset.t)s.title=s.title===t.dataset.t?'':t.dataset.t;else if(t.dataset.c)s.color=+t.dataset.c;else{s.section=t.dataset.s;s.title=''}paint();keep()});
   $('wf').onsubmit=async e=>{e.preventDefault();const g=$('wg');if(g.disabled)return;if(!body.value.trim()){$('we').textContent=MSG.empty;$('we').hidden=false;return}g.disabled=true;$('we').hidden=true;
-    try{const secret=$('wx').checked;await rpc('gr_save',{p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret});
-      ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':secret?'쌤들에게만 붙였어요':'Catch! 붙었어요');last='';await refresh()}
+    try{const secret=p?p.secret:false;await rpc('gr_save',{p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret});
+      ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':'Catch! 붙었어요');last='';await refresh()}
     catch(x){$('we').textContent=say(x);$('we').hidden=false;g.disabled=false}};
   body.focus()}
 function read(p){sheet(`${bar(p.title||(p.section==='feedback'?'피드백':'한 장'))}${p.secret?'<span class="lab">쌤들만</span>':''}<p class="full">${esc(p.body)}</p><p>${p.name?esc(p.name)+' · ':''}${day(p.at)}</p>
-  <div class="row" style="margin:14px 0 0">${reacts(p,'pill')}${p.mine&&data.board.open?`<button class="pill" data-a="edit" data-id="${esc(p.id)}">고치기</button>`:''}${p.mine?`<button class="pill" data-a="del" data-id="${esc(p.id)}">지우기</button>`:''}${pw?`<button class="pill" data-a="hide" data-id="${esc(p.id)}">${p.hidden?'다시 보이기':'숨기기'}</button>`:''}</div>`,C[p.color])}
-function evForm(b){
-  const el=sheet(`${bar(b?'공간 설정':'새 행사 공간')}<form id="ef"><label for="et">행사 이름</label><input id="et" maxlength="40" required placeholder="예: 겨울수련회" value="${esc(b?b.title:'')}"><label for="ed">날짜</label><input id="ed" type="date" value="${esc(b?b.date||'':'')}"><label for="es">한 줄 안내 (안 써도 돼요)</label><input id="es" maxlength="100" value="${esc(b?b.descr:'')}">
-   ${b?`<label class="ck"><input type="checkbox" id="eo" ${b.open?'checked':''}> 글쓰기 열어 두기</label><label class="ck"><input type="checkbox" id="eh" ${b.hidden?'checked':''}> 이 공간 숨기기</label>`:''}<p class="err" id="ee" hidden></p><button class="go">${b?'저장':'공간 만들기'}</button></form>`);
-  const $=i=>el.querySelector('#'+i);$('ef').onsubmit=async e=>{e.preventDefault();const g=el.querySelector('.go');if(g.disabled||!$('et').value.trim())return;g.disabled=true;
-    try{const s=await rpc('gr_board_save',{p_pw:pw,p_slug:b?b.slug:null,p_title:$('et').value,p_descr:$('es').value,p_date:$('ed').value||null,p_open:b?$('eo').checked:true,p_hidden:b?$('eh').checked:false});
-      closePop();if(b){last='';refresh();toast('저장했어요')}else{go(s);qrSheet(s,$('et').value.trim())}}
-    catch(x){$('ee').textContent=say(x);$('ee').hidden=false;g.disabled=false}};$('et').focus()}
-function teacher(){if(pw){pw=null;ls.del('pw');home(view);toast('쌤 모드를 껐어요');return}
-  const el=sheet(`${bar('쌤 모드')}<p>행사 공간을 만들고, 글을 숨기고, ‘쌤들만’ 글을 볼 수 있어요.</p><form id="tf"><label for="tp">출석부 공용 비밀번호</label><input id="tp" type="password" autocomplete="current-password" required><p class="err" id="te" hidden></p><button class="go">들어가기</button></form>`);
-  el.querySelector('#tf').onsubmit=async e=>{e.preventDefault();const g=el.querySelector('.go'),v=el.querySelector('#tp').value;if(g.disabled)return;g.disabled=true;
-    try{await rpc('gr_home',{p_pw:v});pw=v;ls.set('pw',v);closePop();home(view);toast('쌤 모드로 들어왔어요')}catch(x){const m=el.querySelector('#te');m.textContent=say(x);m.hidden=false;g.disabled=false}};el.querySelector('#tp').focus()}
-
-function weekForm(){const n=new Date();n.setDate(n.getDate()+(7-n.getDay())%7);const next=ymd(n),cur=weeks.find(x=>x.d===next);
-  const el=sheet(`${bar('이번 주 말씀 제목')}<form id="kf"><label for="kd">날짜</label><input id="kd" type="date" required value="${next}"><label for="kt">설교 제목</label><input id="kt" maxlength="60" value="${esc(cur?cur.title:'')}" placeholder="예: 시냇가에 심은 나무"><p class="err" id="ke" hidden></p><button class="go">저장</button></form>`);
-  el.querySelector('#kf').onsubmit=async e=>{e.preventDefault();const g=el.querySelector('.go');if(g.disabled)return;g.disabled=true;
-    try{await rpc('gr_week_save',{p_pw:pw,p_date:el.querySelector('#kd').value,p_title:el.querySelector('#kt').value});closePop();toast('저장했어요');last='';refresh()}
-    catch(x){const m=el.querySelector('#ke');m.textContent=say(x);m.hidden=false;g.disabled=false}};el.querySelector('#kt').focus()}
-
+  <div class="row" style="margin:14px 0 0">${reacts(p,'pill')}${p.mine&&data.board.open?`<button class="pill" data-a="edit" data-id="${esc(p.id)}">고치기</button>`:''}${p.mine?`<button class="pill" data-a="del" data-id="${esc(p.id)}">지우기</button>`:''}</div>`,C[p.color])}
 /* QR */
 const qrOf=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q};
 function qrSvg(t){const q=qrOf(t),n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="들어오는 QR 코드" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`}
@@ -280,8 +286,7 @@ async function png(b,title){
   const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
 /* clicks */
-const A={home:()=>go(''),retry:()=>route(),open:t=>go(t.dataset.b),teacher,newev:()=>evForm(),week:weekForm,welcome:welForm,editev:()=>evForm(data.board),close:closePop,
-  quick:async()=>{go('worship');const v=view;for(let i=0;i<60&&!data&&v===view;i++)await new Promise(r=>setTimeout(r,100));if(data&&v===view)write()},
+const A={home:()=>go(''),retry:()=>route(),open:t=>go(t.dataset.b),close:closePop,
   write:()=>write(),live:()=>{const b=data.board.slug;go(b,1);document.documentElement.requestFullscreen?.().catch(()=>{})},unlive:()=>{const b=new URLSearchParams(location.search).get('b');if(document.fullscreenElement)document.exitFullscreen();go(b)},
   sec:t=>{sec=t.dataset.s;board()},qr:t=>qrSheet(t.dataset.b,t.dataset.b?data.board.title:'은혜 Catch!'),
   png:t=>png(t.dataset.b,t.dataset.t),copy:async t=>{try{await navigator.clipboard.writeText(t.dataset.u);toast('주소를 복사했어요')}catch(e){prompt('주소를 복사하세요',t.dataset.u)}},
@@ -289,8 +294,7 @@ const A={home:()=>go(''),retry:()=>route(),open:t=>go(t.dataset.b),teacher,newev
   amen:async(t,p)=>{t.disabled=true;try{const on=await rpc('gr_amen',{p_id:p.id,p_dev:dev});p.amens+=on===p.amened?0:on?1:-1;p.amened=on;last='';const open=pop.innerHTML;if(document.body.classList.contains('live'))live();else board();if(open)read(p)}catch(e){toast(say(e));t.disabled=false}},
   react:async(t,p)=>{t.disabled=true;try{const v=await rpc('gr_react',{p_id:p.id,p_dev:dev,p_v:+t.dataset.v});
     p.amens+=(v===1)-(p.my===1);p.downs+=(v===-1)-(p.my===-1);p.my=v;p.amened=v===1;last='';const open=pop.innerHTML;if(document.body.classList.contains('live'))live();else board();if(open)read(p)}catch(e){toast(say(e));t.disabled=false}},
-  del:async(t,p)=>{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='정말 지울까요?';return}t.disabled=true;try{await rpc('gr_delete',{p_id:p.id,p_dev:dev});closePop();toast('지웠어요');last='';refresh()}catch(e){toast(say(e));t.disabled=false}},
-  hide:async(t,p)=>{t.disabled=true;try{await rpc('gr_hide',{p_pw:pw,p_id:p.id,p_hidden:!p.hidden});closePop();toast(p.hidden?'다시 보여요':'숨겼어요');last='';refresh()}catch(e){toast(say(e));t.disabled=false}}};
+  del:async(t,p)=>{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='정말 지울까요?';return}t.disabled=true;try{await rpc('gr_delete',{p_id:p.id,p_dev:dev});closePop();toast('지웠어요');last='';refresh()}catch(e){toast(say(e));t.disabled=false}}};
 const act=t=>{const p=t.dataset.id&&data?data.posts.find(x=>x.id===t.dataset.id):null;if(t.dataset.id&&!p)return;A[t.dataset.a]?.(t,p)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('note')){e.preventDefault();act(e.target)}});
