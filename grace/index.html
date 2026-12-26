@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>은혜 캐쳡 · JUTRO</title>
-<meta name="description" content="오늘 받은 은혜, 놓치지 말고 캐쳡! 누구나 들어와서 한 장 붙이는 주트로 은혜 벽">
+<title>은혜 Catch! · JUTRO</title>
+<meta name="description" content="오늘 받은 은혜, 놓치지 말고 Catch! 누구나 들어와서 한 장 붙이는 주트로 은혜 벽">
 <meta name="theme-color" content="#b40b18">
-<meta property="og:title" content="은혜 캐쳡 🍅">
-<meta property="og:description" content="오늘 받은 은혜, 놓치지 말고 캐쳡! 한 장 붙이고 가요">
+<meta property="og:title" content="은혜 Catch! 🍅">
+<meta property="og:description" content="오늘 받은 은혜, 놓치지 말고 Catch! 한 장 붙이고 가요">
 <meta property="og:image" content="https://burundy.github.io/jootro/og.jpg">
-<meta name="apple-mobile-web-app-title" content="은혜 캐쳡">
+<meta name="apple-mobile-web-app-title" content="은혜 Catch!">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,7 +119,7 @@ body.live{overflow:hidden}body.live #app{max-width:none;height:100dvh;padding:28
 </style>
 </head>
 <body>
-<div id="app"><div class="hero"><img data-label alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 캐쳡</h1><p>불러오는 중…</p></div></div>
+<div id="app"><div class="hero"><img data-label alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1><p>불러오는 중…</p></div></div>
 <div id="pop"></div>
 <script src="label.js"></script>
 <script src="qr.js"></script>
@@ -157,10 +157,10 @@ const failed=()=>{app.innerHTML='<div class="top"><button class="oval" data-a="h
 /* home */
 async function home(v){
   let rows,wel=[];try{[rows,wel]=await Promise.all([rpc('gr_home',{p_pw:pw}),rpc('gr_welcome_list',{}).catch(()=>[])])}catch(e){if(e.message==='bad password'){pw=null;ls.del('pw');return home(v)}if(v===view)failed();return}
-  if(v!==view)return;homeRows=rows;document.title='은혜 캐쳡 · JUTRO';
+  if(v!==view)return;homeRows=rows;document.title='은혜 Catch! · JUTRO';
   const f=k=>rows.find(r=>r.kind===k)||{count:0,descr:'',title:''},w=f('worship'),n=f('free'),ev=rows.filter(r=>r.kind==='event'),cnt=c=>c?c+'장 붙어 있어요':'첫 장을 기다리고 있어요';
   app.innerHTML=`<div class="top"><span class="oval">JUTRO</span><span class="sp"></span><button class="link" data-a="teacher">${pw?'쌤 모드 끄기':'쌤'}</button><button class="pill" data-a="qr" data-b="">QR</button></div>
-  <header class="hero"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 캐쳡</h1><p>오늘 받은 은혜, 놓치지 말고 캐쳡!</p></header>
+  <header class="hero"><img src="${window.LABEL||''}" alt="JUTRO PARK, JESUS CATCH UP! 빌립보서 3:12-14" width="400" height="443"><h1>은혜 Catch!</h1><p>오늘 받은 은혜, 놓치지 말고 Catch!</p></header>
   <div class="main"><section class="card w"><h2>${esc(w.title)}</h2><p>${esc(w.descr)}</p><button class="go" data-a="quick">지금 은혜 붙이기</button><button class="x" style="margin-top:12px" data-a="open" data-b="worship">붙은 은혜 보기 · ${w.count}장</button></section>
   <button class="card f" data-a="open" data-b="free"><h2>${esc(n.title)}</h2><p>${esc(n.descr)}</p><small>${cnt(n.count)}</small></button></div>
   ${wel.length||pw?`<section class="wel"><h2>이번 주 환영해요</h2>${welNames(wel,'new','처음 온 친구')}${welNames(wel,'up','등반한 친구')}${wel.length?'':'<p>아직 올린 이름이 없어요.</p>'}${pw?'<button class="go" data-a="welcome">이름 올리기 · 내리기</button>':''}</section>`:''}
@@ -194,7 +194,7 @@ const noteHtml=p=>`<div class="note s${+p.shape} ${p.hidden?'hid':''} ${seen.siz
 function masonry(box,list,w){const n=Math.max(1,Math.min(6,Math.floor((box.clientWidth+14)/w))),cs=Array.from({length:n},()=>{const d=document.createElement('div');d.className='col';box.append(d);return d});
   for(const p of list){const c=cs.reduce((a,x)=>x.offsetHeight<a.offsetHeight?x:a);c.insertAdjacentHTML('beforeend',noteHtml(p))}}
 function board(){
-  const {board:b,posts}=data,ev=b.kind==='event';document.title=b.title+' · 은혜 캐쳡';
+  const {board:b,posts}=data,ev=b.kind==='event';document.title=b.title+' · 은혜 Catch!';
   const list=ev?posts.filter(p=>p.section===sec):posts,n=s=>posts.filter(p=>p.section===s).length;
   app.innerHTML=`<div class="top"><button class="oval" data-a="home" aria-label="처음으로">JUTRO</button><span class="sp"></span>${pw&&ev?'<button class="link" data-a="editev">공간 설정</button>':''}<button class="link" data-a="live">큰 화면</button><button class="pill" data-a="qr" data-b="${esc(b.slug)}">QR</button></div>
   <header class="bh"><h1>${esc(b.title)}</h1><p>${b.date?day(b.date+'T00:00')+(b.descr?' · ':''):''}${esc(b.descr)}</p></header>
@@ -235,7 +235,7 @@ function write(p){
   el.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-c],[data-s]');if(!t)return;if(t.dataset.t)s.title=s.title===t.dataset.t?'':t.dataset.t;else if(t.dataset.c)s.color=+t.dataset.c;else{s.section=t.dataset.s;s.title=''}paint();keep()});
   $('wf').onsubmit=async e=>{e.preventDefault();const g=$('wg');if(g.disabled)return;if(!body.value.trim()){$('we').textContent=MSG.empty;$('we').hidden=false;return}g.disabled=true;$('we').hidden=true;
     try{const secret=$('wx').checked;await rpc('gr_save',{p_id:p?p.id:null,p_slug:b.slug,p_dev:dev,p_section:s.section,p_title:s.title,p_body:body.value,p_name:$('wn').value,p_color:s.color,p_shape:s.shape,p_secret:secret});
-      ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':secret?'쌤들에게만 붙였어요':'캐쳡! 붙었어요');last='';await refresh()}
+      ls.set('name',$('wn').value.trim());if(!p)ls.del(dk);sec=ev?s.section:'grace';closePop();toast(p?'고쳤어요':secret?'쌤들에게만 붙였어요':'Catch! 붙었어요');last='';await refresh()}
     catch(x){$('we').textContent=say(x);$('we').hidden=false;g.disabled=false}};
   body.focus()}
 function read(p){sheet(`${bar(p.title||(p.section==='feedback'?'피드백':'한 장'))}${p.secret?'<span class="lab">쌤들만</span>':''}<p class="full">${esc(p.body)}</p><p>${esc(p.name||'익명')} · ${day(p.at)}</p>
@@ -276,7 +276,7 @@ async function png(b,title){
 const A={home:()=>go(''),retry:()=>route(),open:t=>go(t.dataset.b),teacher,newev:()=>evForm(),week:weekForm,welcome:welForm,editev:()=>evForm(data.board),close:closePop,
   quick:async()=>{go('worship');const v=view;for(let i=0;i<60&&!data&&v===view;i++)await new Promise(r=>setTimeout(r,100));if(data&&v===view)write()},
   write:()=>write(),live:()=>{const b=data.board.slug;go(b,1);document.documentElement.requestFullscreen?.().catch(()=>{})},unlive:()=>{const b=new URLSearchParams(location.search).get('b');if(document.fullscreenElement)document.exitFullscreen();go(b)},
-  sec:t=>{sec=t.dataset.s;board()},qr:t=>qrSheet(t.dataset.b,t.dataset.b?data.board.title:'은혜 캐쳡'),
+  sec:t=>{sec=t.dataset.s;board()},qr:t=>qrSheet(t.dataset.b,t.dataset.b?data.board.title:'은혜 Catch!'),
   png:t=>png(t.dataset.b,t.dataset.t),copy:async t=>{try{await navigator.clipboard.writeText(t.dataset.u);toast('주소를 복사했어요')}catch(e){prompt('주소를 복사하세요',t.dataset.u)}},
   read:(t,p)=>read(p),edit:(t,p)=>write(p),
   amen:async(t,p)=>{t.disabled=true;try{const on=await rpc('gr_amen',{p_id:p.id,p_dev:dev});p.amens+=on===p.amened?0:on?1:-1;p.amened=on;last='';const open=pop.innerHTML;if(document.body.classList.contains('live'))live();else board();if(open)read(p)}catch(e){toast(say(e));t.disabled=false}},
