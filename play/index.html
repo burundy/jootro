@@ -345,7 +345,7 @@ function route(a,tx,tz){const N=H*2+1,id=(x,z)=>(x+H)*N+z+H,sx=Math.round(a.g.po
 function step(a,dt,t){let m=!!a.mv;if(a.path.length){m=true;const[x,z]=a.path[0],p=a.g.position,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),s=a.sp*dt;if(d<=s){p.x=x;p.z=z;a.path.shift()}else{p.x+=dx/d*s;p.z+=dz/d*s}if(d>.01){let r=Math.atan2(dx,dz)-a.g.rotation.y;r=Math.atan2(Math.sin(r),Math.cos(r));a.g.rotation.y+=r*Math.min(1,dt*12)}}
  const hu=a.run&&m,w=m?Math.sin(t*a.sp*(hu?3.4:2.2))*(hu?1.15:.5):0;a.b.rotation.x=hu?.28:0;a.L[0].rotation.x=w;a.L[1].rotation.x=-w;a.A[0].rotation.x=-w;a.A[1].rotation.x=w;a.b.position.y=m?Math.abs(Math.sin(t*a.sp*(hu?3.4:2.2)))*(hu?.13:.04):0;return m}
 const WALK=4.4,RUN=9.5;let me,npc=[];
-function crowd(n){while(npc.length>n)scene.remove(npc.pop().g);while(npc.length<n){const i=npc.length,a=person(FR[i%FR.length],i%6,Object.keys(HATS)[i%4]);let x,z,n=0;do{x=Math.round(rnd(i<9?-10:-50,i<9?10:50));z=Math.round(rnd(i<9?2:-50,i<9?24:50))}while(!free(x,z)&&n++<60);a.g.position.set(x,0,z);a.t.visible=false;if(i%2==0||i<9&&i%3){a.q=qMark();a.g.add(a.q);a.qcool=0}npc.push(a)}}
+function crowd(n){while(npc.length>n)scene.remove(npc.pop().g);while(npc.length<n){const i=npc.length,a=person(FR[i%FR.length],i%6,Object.keys(HATS)[i%4]);let x,z,n=0;do{x=Math.round(rnd(i<4?-14:-46,i<4?14:46));z=Math.round(rnd(i<4?-8:-46,i<4?24:46))}while(!free(x,z)&&n++<60);a.g.position.set(x,0,z);a.t.visible=false;if(i%3){a.q=qMark();a.g.add(a.q);a.qcool=0}npc.push(a)}}
 function setMe(){if(me)me.bub=null;const p=me?.g.position.clone()||V(Math.round(rnd(-1,1)),0,Math.round(rnd(12,17)));if(me)scene.remove(me.g);me=person(S.name||'나',S.shirt,S.hat,true);dress(me,worn());if(WEAR[S.hat])me.t.position.y=2.75;me.g.position.copy(p)}
 
 /* ---------- 불꽃놀이와 소리 ---------- */
@@ -1084,7 +1084,7 @@ function frame(ms){const dt=Math.max(0,Math.min(.05,(ms-last)/1000||.016));last=
  RIDES[0].o.g.visible=!(mode!='intro'&&!big&&cam.position.z>GZ-1&&look.z<GZ);
  {const q=game?SUNAT[game.id]:null,x=q?q[0]:Math.round(look.x/2)*2,z=q?q[1]:Math.round(look.z/2)*2;sun.position.set(x+16,34,z+20);sun.target.position.set(x,0,z)}
  R.render(scene,cam)}
-setSky(skyNow());paintItems();gridFree();setMe();crowd(24);pastorWalk();goldHud();treeFruits();intro();$('load').remove();
+setSky(skyNow());paintItems();gridFree();setMe();crowd(9);pastorWalk();goldHud();treeFruits();intro();$('load').remove();
 self.PARK={play,game:()=>game,pals,msgs,sync,openChat,bg:()=>bg,ac:()=>ac,WEAR,setMe,matchVerse,VERSES,free,GOLD,crowdN:()=>npc.length,jump,key:keys,pas:()=>pas,crowdHide:()=>npc.forEach(a=>a!==pas&&(a.g.visible=false)),S:()=>S,C,SPOTS,CH,goTo,setSky,me:()=>me,scene,near:()=>near,cam,quizOpen,blessPick,npc:()=>npc,qz:()=>qz,ball:ball_,PLACES,QUIZ,BLESS,frame,R};
 R.setAnimationLoop(frame);
 </script>
