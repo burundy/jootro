@@ -33,19 +33,21 @@ button{cursor:pointer;font-weight:700}button.go{background:#1d1a18;color:#fbf8f0
  <section><h2 id="st"></h2><p class="none" id="pp"></p><div class="row"><button id="tg" class="go" type="button"></button><button id="rf" type="button">새로고침</button></div></section>
  <section id="cs" hidden><h2>먼저 살펴봐 주세요</h2><p class="none">힘들다는 신호일 수 있는 말이에요. 농담일 수도 있어요.</p><div id="cl"></div></section>
  <section><h2>채팅</h2><p class="none">세 명이 신고하면 저절로 가려져요. 채팅은 30일 뒤에 지워져요.</p><div id="ml"></div></section>
+ <section><h2>아이디</h2><p class="none">숫자를 잊은 학생은 "새 숫자"를 눌러 알려주세요. 쓰던 숫자는 바로 못 쓰게 돼요.</p><div id="al"></div></section>
  <section><h2>순위표 이름 지우기</h2><div id="sl"></div></section>
 </div>
 </main>
 <script>
 const API='https://yqvgtvutrpamgfckyrgi.supabase.co/rest/v1/rpc/',KEY='sb_publishable_lkIiciml9EMktMlcIx2IaQ__k0gzuwt',$=i=>document.getElementById(i);let pw='',on=true;
-const GN={stack:'깡통 쌓기',coaster:'만세 코스터',bumper:'케첩 범퍼카',toss:'토마토 태우기',mole:'토마토 두더지',bible:'말씀 나무',jump:'토마토 점프',defense:'핫도그 지키기'};
+const GN={stack:'깡통 쌓기',coaster:'만세 코스터',bumper:'케첩 범퍼카',toss:'토마토 태우기',mole:'토마토 두더지',bible:'말씀 나무',jump:'토마토 점프',defense:'핫도그 지키기',fly:'주님 곁으로 날아올라',train:'친구 기차',dal:'달리갈리',kart:'주트로카트'};
 async function rpc(f,a){const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json().catch(()=>null);if(!r.ok)throw Error(j&&j.message||'network');return j}
 const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...c);return e};
 const act=(a,id)=>async()=>{$('msg').textContent='';try{await rpc('pk_admin_do',{p_pw:pw,p_act:a,p_id:String(id??'')});await load()}catch(e){say(e)}};
 const say=e=>$('msg').textContent=e.message=='bad password'?'비밀번호가 맞지 않아요.':'연결이 안 됐어요. 다시 눌러 주세요.';
 const when=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
 function row(m){const s=el('small',{textContent:m.name+' · '+when(m.at)});if(m.reports)s.append(' · ',el('span',{className:'tag',textContent:'신고 '+m.reports}));if(m.blocked)s.append(' · ',el('span',{className:'tag',textContent:'말하기 막음'}));return el('div',{className:'it'+(m.hidden?' off':'')},el('div',{},m.body,s),el('button',{type:'button',textContent:m.hidden?'되살리기':'지우기',onclick:act(m.hidden?'show':'hide',m.id)}),el('button',{type:'button',textContent:m.blocked?'풀기':'막기',onclick:act(m.blocked?'unblock':'block',m.id)}))}
-async function load(){const d=await rpc('pk_admin',{p_pw:pw});on=d.on;$('login').hidden=true;$('panel').hidden=false;$('st').textContent='채팅이 '+(on?'켜져':'꺼져')+' 있어요';$('tg').textContent=on?'채팅 끄기':'채팅 켜기';$('pp').textContent=d.people.length?'지금 접속: '+d.people.join(', '):'지금은 아무도 없어요';
+async function accs(){const L=await rpc('pk_admin_acc',{p_pw:pw,p_act:'list',p_id:''});$('al').replaceChildren(...(L.length?L.map(a=>{const sm=el('small',{textContent:(a.name||'')+' · '+when(a.upd)+(a.lock?' · 여러 번 틀려서 잠김':'')}),b=el('button',{type:'button',textContent:'새 숫자'});let sure=false;b.onclick=async()=>{if(!sure){sure=true;b.textContent='정말 바꾸기';setTimeout(()=>{if(sure){sure=false;b.textContent='새 숫자'}},4000);return}sure=false;try{const r=await rpc('pk_admin_acc',{p_pw:pw,p_act:'pin',p_id:a.id});sm.replaceChildren('새 숫자: ',el('b',{textContent:r.pin}));b.textContent='새 숫자'}catch(e){say(e)}};return el('div',{className:'it'},el('div',{},a.id,sm),b)}):[el('p',{className:'none',textContent:'아직 만든 아이디가 없어요'})]))}
+async function load(){accs().catch(()=>{});const d=await rpc('pk_admin',{p_pw:pw});on=d.on;$('login').hidden=true;$('panel').hidden=false;$('st').textContent='채팅이 '+(on?'켜져':'꺼져')+' 있어요';$('tg').textContent=on?'채팅 끄기':'채팅 켜기';$('pp').textContent=d.people.length?'지금 접속: '+d.people.join(', '):'지금은 아무도 없어요';
  const care=d.msgs.filter(m=>m.care);$('cs').hidden=!care.length;$('cl').replaceChildren(...care.map(m=>{const r=row(m);r.classList.add('care');return r}));$('ml').replaceChildren(...(d.msgs.length?d.msgs.map(row):[el('p',{className:'none',textContent:'아직 채팅이 없어요'})]));
  $('sl').replaceChildren(...(d.scores.length?d.scores.map(s=>el('div',{className:'it'},el('div',{},s.name,el('small',{textContent:(GN[s.game]||s.game)+' · '+s.score})),el('button',{type:'button',textContent:'지우기',onclick:act('score',s.dev+':'+s.game)}))):[el('p',{className:'none',textContent:'오늘 기록이 아직 없어요'})]))}
 $('lf').onsubmit=async e=>{e.preventDefault();pw=$('pw').value;$('msg').textContent='';try{await load()}catch(e){say(e)}};$('rf').onclick=()=>load().catch(say);$('tg').onclick=()=>act(on?'off':'on')();
