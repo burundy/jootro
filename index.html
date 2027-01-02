@@ -19,8 +19,56 @@
 #org .bar{position:fixed;left:0;right:0;bottom:0;background:#1f1612;color:#fdf6e6;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #org .bar div{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#org .bar b{flex:1}
 #org .bar button{background:#fdf6e6;border-color:#fdf6e6}
+
+:is(#qa,#drw){position:fixed;inset:0;z-index:45;background:#fdf6e6;color:#1f1612;overflow-y:auto;overscroll-behavior:contain;font:15px/1.45 "IBM Plex Sans KR",sans-serif}
+#qa{z-index:50}
+:is(#qa,#drw)[hidden]{display:none}
+:is(#qa,#drw) .oh{position:sticky;top:0;z-index:2;background:#b8161e;color:#fdf6e6;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+:is(#qa,#drw) .oh>div{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+:is(#qa,#drw) h2{flex:1;margin:0;font:22px/1.2 "Black Han Sans",sans-serif;font-weight:400}
+:is(#qa,#drw) h3{margin:0;flex:1;font-size:17px}:is(#qa,#drw) h3 small{font-weight:500;color:#6f5f55;font-size:13.5px;margin-left:4px}
+:is(#qa,#drw) .oh p{max-width:720px;margin:6px auto 0;font-size:13.5px}
+:is(#qa,#drw) main{max-width:720px;margin:0 auto;padding:12px 12px 80px}
+:is(#qa,#drw) section{background:#fff;border:2px solid #ecdcb8;border-radius:16px;padding:11px 12px;margin-bottom:10px}
+:is(#qa,#drw) section.big{border-color:#b8161e}
+:is(#qa,#drw) .sh{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+:is(#qa,#drw) .ns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+:is(#qa,#drw) button{font:inherit;font-weight:700;min-height:44px;border:2px solid #1f1612;border-radius:12px;background:#fff;color:#1f1612;padding:0 12px;cursor:pointer}
+:is(#qa,#drw) button:disabled{opacity:.35;cursor:default}
+:is(#qa,#drw) .n[aria-pressed="true"]{background:#1f1612;color:#fdf6e6}
+:is(#qa,#drw) .n small{font-weight:400;margin-left:5px;opacity:.75}
+:is(#qa,#drw) .n.lead{border-color:#1e7a3c;color:#1e7a3c}
+:is(#qa,#drw) .mv{background:#b8161e;border-color:#b8161e;color:#fff}
+:is(#qa,#drw) .wide{width:100%;min-height:52px;font-size:17px;margin-top:8px}
+:is(#qa,#drw) .oh button{background:#fdf6e6;border-color:#fdf6e6;color:#b8161e}
+:is(#qa,#drw) input:not([type=checkbox]),:is(#qa,#drw) textarea{font:inherit;font-size:17px;min-height:46px;border:2px solid #1f1612;border-radius:12px;padding:6px 12px;flex:1;min-width:0;width:100%;background:#fff;color:#1f1612}
+:is(#qa,#drw) form[data-qform=one]{display:grid;gap:8px}
+:is(#qa,#drw) .lb{font-weight:700;font-size:14px}
+:is(#qa,#drw) .tip{font-size:13.5px;color:#6f5f55;margin:6px 0 0}
+:is(#qa,#drw) .sp{width:10px}
+:is(#qa,#drw) .tabs{max-width:720px;margin:10px auto 0;display:flex;gap:6px}
+:is(#qa,#drw) .tabs button{background:transparent;border-color:#fdf6e6;color:#fdf6e6;flex:1}
+:is(#qa,#drw) .tabs button[aria-pressed=true]{background:#fdf6e6;color:#b8161e}
+:is(#qa,#drw) .hits{margin-top:10px}
+:is(#qa,#drw) .hit{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ecdcb8}
+:is(#qa,#drw) .hit small{color:#6f5f55}
+:is(#qa,#drw) .hit em.m{display:block;font-style:normal;font-size:12.5px;color:#b8161e;font-weight:700}
+:is(#qa,#drw) .rc{margin:3px 0;font-size:14.5px}
+:is(#qa,#drw) .warn{color:#b8161e;font-weight:700;font-size:14px}
+:is(#qa,#drw) .stat.on{border-color:#1e7a3c;background:#e2f3e6}
+:is(#qa,#drw) .qr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+:is(#qa,#drw) .qr>div{display:grid;gap:6px;flex:1;min-width:180px}
+:is(#qa,#drw) .qr svg{border-radius:10px;border:2px solid #ecdcb8}
+:is(#qa,#drw) .ck{display:flex;gap:6px;align-items:center;font-weight:700;margin-right:10px}
+:is(#qa,#drw) .ck input{width:22px;height:22px}
+.ov.qrbig{background:#fdf6e6;z-index:80!important}
+.qrcard{display:grid;gap:12px;justify-items:center;text-align:center;color:#1c1210}
+.qrcard h2{font:clamp(26px,5vw,44px)/1.1 "Black Han Sans",sans-serif;color:#b8141c;margin:0}
+.qrcard svg{width:min(80vw,62svh);height:auto}
+.qrcard p{font-size:clamp(18px,3vw,26px);margin:0}
+.tel{display:inline-block;margin-left:6px;font-size:13px;color:inherit}
 </style>
-</head> <body> <div id="splash"><img id="splashImg" alt="JESUS CATCH UP!" width="300" height="332"><script src="splash.js"></script><form id="login" hidden autocomplete="on"><input type="text" name="username" autocomplete="username" value="jootro" hidden><label for="pw">선생님 비밀번호</label><div class="lrow"><input id="pw" type="password" autocomplete="current-password" required placeholder="비밀번호"><button type="submit" id="pwBtn">들어가기</button></div><p id="pwMsg" role="status"></p><p style="text-align:center"><a href="park/" style="color:inherit;font-size:14px">‹ JUTRO Apps</a></p></form></div> <div class="top pad"> <div class="tin"> <a href="park/" style="display:inline-block;margin:0 0 8px;font:700 12px/1 system-ui,sans-serif;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:7px 11px;color:#fbf3e1;white-space:nowrap">‹ JUTRO Apps</a> <div class="hl"><div class="label"><h1>주트로 출석부</h1><em>JESUS CATCH UP!</em></div><button class="undo" id="orgBtn" type="button">관리</button><button class="undo" id="undo" disabled="disabled" title="되돌릴 행동이 없어요">↶ 되돌리기</button></div> <div class="week"> <div class="datebar"> <button class="ib" id="prev" aria-label="한 주 전">‹</button> <input type="date" id="date"> <button class="ib" id="next" aria-label="한 주 후">›</button> </div> <div class="plan" id="plan"></div> </div> </div> </div> <main class="pad"> <div class="testbar" id="testbar" hidden>지금은 테스트 데이터예요. 확정되면 맨 아래 "학생 · 셀 관리"의 "처음부터 시작"으로 모두 지우고 시작하세요.</div> <div class="chips" id="chips"></div> <section class="banner" id="banner"></section> <details class="fold" id="newFold" open> <summary>이번 주 등반 예정자 <small id="newSum"></small></summary> <div id="newcomers"></div> </details> <details class="fold" id="rollFold" open> <summary>출석 현황 <small id="rollSum">이름을 누르면 출석, 다시 누르면 취소예요</small></summary> <div id="tally"></div> <div id="roll"></div> <div class="foot"><p class="status" id="status">명단을 불러오는 중이에요…</p><span id="dayBtns"></span></div> </details> <details class="fold" id="absentFold" open> <summary>오늘 결석자 <small id="absSum"></small></summary> <div id="absent"></div> </details> <details class="fold" id="prayFold" open> <summary>기도제목 <small>셀에서 매월 나눈 기도제목 · 누르면 고칠 수 있어요</small></summary> <div id="prayers"></div> </details> <details class="fold" id="sheetFold"> <summary>셀 출석 통계 <small>셀별 출석률과 주일별 출결</small></summary> <div id="sheet"></div> </details> <details class="fold" id="manage"> <summary>학생 · 셀 관리 <small>셀코치용 · 여러 명 넣기, 셀코치 지정, 진급</small></summary> <p class="note">한 줄에 한 명씩 "셀 이름 학년 역할" 순서로 넣으세요. 셀은 셀리더 이름으로 불러요. 학년·역할은 빼도 돼요.<br>예: 진홍셀 민진홍 고2 리더</p> <textarea id="bulk" rows="4" placeholder="진홍셀 민진홍 고2 리더&#10;진홍셀 김하늘 고1 파트너&#10;진홍셀 박지우 고3"></textarea> <div class="row"><button class="btn pri" id="addBtn">명단에 추가</button><button class="btn" id="coachBtn">셀코치 지정</button><button class="btn" id="promoteBtn">학년 올리기</button></div> <div class="stools"><input class="in" id="sq" type="search" placeholder="이름 · 셀 · 학년으로 검색" autocomplete="off"><div class="seg" role="group" aria-label="정렬"><button class="chip" id="sortJ" aria-pressed="true">최근 추가순</button><button class="chip" id="sortN" aria-pressed="false">가나다순</button></div></div><p class="note" id="scount"></p><div class="slist" id="slist"></div> <div class="row"><button class="btn warn" id="resetBtn">처음부터 시작 (모든 기록 지우기)</button></div> </details> </main> <div id="ov" hidden></div> <script src="config.js"></script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script> <script>window.JP=(()=>{const C=window.JOOTRO_CONFIG||{};const ok=C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase;const sb=ok?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;const KEY="jootro-pw";let pw=null;try{pw=localStorage.getItem(KEY)}catch(e){}const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);const merge=(a,b)=>{
+</head> <body> <div id="splash"><img id="splashImg" alt="JESUS CATCH UP!" width="300" height="332"><script src="splash.js"></script><form id="login" hidden autocomplete="on"><input type="text" name="username" autocomplete="username" value="jootro" hidden><label for="pw">선생님 비밀번호</label><div class="lrow"><input id="pw" type="password" autocomplete="current-password" required placeholder="비밀번호"><button type="submit" id="pwBtn">들어가기</button></div><p id="pwMsg" role="status"></p><p style="text-align:center"><a href="park/" style="color:inherit;font-size:14px">‹ JUTRO Apps</a></p></form></div> <div class="top pad"> <div class="tin"> <a href="park/" style="display:inline-block;margin:0 0 8px;font:700 12px/1 system-ui,sans-serif;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:7px 11px;color:#fbf3e1;white-space:nowrap">‹ JUTRO Apps</a> <div class="hl"><div class="label"><h1>주트로 출석부</h1><em>JESUS CATCH UP!</em></div><button class="undo" id="qaBtn" type="button">+ 학생</button><button class="undo" id="drwBtn" type="button">셀뽑기</button><button class="undo" id="orgBtn" type="button">관리</button><button class="undo" id="undo" disabled="disabled" title="되돌릴 행동이 없어요">↶ 되돌리기</button></div> <div class="week"> <div class="datebar"> <button class="ib" id="prev" aria-label="한 주 전">‹</button> <input type="date" id="date"> <button class="ib" id="next" aria-label="한 주 후">›</button> </div> <div class="plan" id="plan"></div> </div> </div> </div> <main class="pad"> <div class="testbar" id="testbar" hidden>지금은 테스트 데이터예요. 확정되면 맨 아래 "학생 · 셀 관리"의 "처음부터 시작"으로 모두 지우고 시작하세요.</div> <div class="chips" id="chips"></div> <section class="banner" id="banner"></section> <details class="fold" id="newFold" open> <summary>이번 주 등반 예정자 <small id="newSum"></small></summary> <div id="newcomers"></div> </details> <details class="fold" id="rollFold" open> <summary>출석 현황 <small id="rollSum">이름을 누르면 출석, 다시 누르면 취소예요</small></summary> <div id="tally"></div> <div id="roll"></div> <div class="foot"><p class="status" id="status">명단을 불러오는 중이에요…</p><span id="dayBtns"></span></div> </details> <details class="fold" id="absentFold" open> <summary>오늘 결석자 <small id="absSum"></small></summary> <div id="absent"></div> </details> <details class="fold" id="prayFold" open> <summary>기도제목 <small>셀에서 매월 나눈 기도제목 · 누르면 고칠 수 있어요</small></summary> <div id="prayers"></div> </details> <details class="fold" id="sheetFold"> <summary>셀 출석 통계 <small>셀별 출석률과 주일별 출결</small></summary> <div id="sheet"></div> </details> <details class="fold" id="manage"> <summary>학생 · 셀 관리 <small>셀코치용 · 명단 검색·수정, 셀코치 지정, 진급</small></summary> <p class="note">학생은 위쪽 <b>+ 학생</b>에서 한 명씩 넣거나, 여러 명을 한꺼번에 붙여 넣을 수 있어요.</p> <div class="row"><button class="btn pri" id="addBtn">+ 여러 명 붙여넣기</button><button class="btn" id="coachBtn">셀코치 지정</button><button class="btn" id="promoteBtn">학년 올리기</button></div> <div class="stools"><input class="in" id="sq" type="search" placeholder="이름 · 셀 · 학년으로 검색" autocomplete="off"><div class="seg" role="group" aria-label="정렬"><button class="chip" id="sortJ" aria-pressed="true">최근 추가순</button><button class="chip" id="sortN" aria-pressed="false">가나다순</button></div></div><p class="note" id="scount"></p><div class="slist" id="slist"></div> <div class="row"><button class="btn warn" id="resetBtn">처음부터 시작 (모든 기록 지우기)</button></div> </details> </main> <div id="ov" hidden></div> <script src="config.js"></script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script> <script>window.JP=(()=>{const C=window.JOOTRO_CONFIG||{};const ok=C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase;const sb=ok?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;const KEY="jootro-pw";let pw=null;try{pw=localStorage.getItem(KEY)}catch(e){}const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);const merge=(a,b)=>{
 const o=isObj(a)?{...a}:{};for(const k in b)o[k]=isObj(b[k])&&isObj(o[k])?merge(o[k],b[k]):b[k];return o};const rid=()=>{const a=new Uint8Array(10);crypto.getRandomValues(a);return Array.from(a,x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};const bad=e=>e&&(e.code==="28P01"||/bad password/.test(e.message||""));async function check(p){const{error:error}=await sb.rpc("jp_check",{p_pw:p})
 ;if(error)return error;pw=p;try{localStorage.setItem(KEY,p)}catch(e){}return null}function makeDb(onWriteError,onLoggedOut){const cache={},subs={},sig={};let pending=0,seq=0,polling=null;const snap=col=>({metadata:{fromCache:false},docs:[...cache[col]||new Map].map(([id,data])=>({id:id,exists:true,data:()=>data}))});const emit=col=>{const q=snap(col);(subs[col]||[]).forEach(s=>{try{s.fn(q)
 }catch(e){console.error(e)}})};let first=null;async function pull(){const mySeq=seq;const{data:data,error:error}=await sb.rpc("jp_all",{p_pw:pw});if(error){if(bad(error))onLoggedOut&&onLoggedOut();throw error}if(pending||mySeq!==seq)return;const by={};data.forEach(r=>{(by[r.collection]||(by[r.collection]=new Map)).set(r.id,r.data||{})})
@@ -29,7 +77,7 @@ const o=isObj(a)?{...a}:{};for(const k in b)o[k]=isObj(b[k])&&isObj(o[k])?merge(
 ;if(bad(error))onLoggedOut&&onLoggedOut();else onWriteError&&onWriteError(error)}}catch(e){onWriteError&&onWriteError(e)}finally{pending--;seq++;if(!pending)setTimeout(()=>{if(!pending)pull().catch(()=>{})},300)}};const m=col=>cache[col]||(cache[col]=new Map);const doc=path=>{const i=path.indexOf("/"),col=path.slice(0,i),id=path.slice(i+1);return{id:id,async get(){await ensure()
 ;const d=m(col).get(id);return{id:id,exists:!!d,data:()=>d}},async set(data){m(col).set(id,data);emit(col);await write(col,"jp_put",{p_col:col,p_id:id,p_data:data})},async update(patch){m(col).set(id,merge(m(col).get(id),patch));emit(col);await write(col,"jp_patch",{p_col:col,p_id:id,p_patch:patch})},async delete(){m(col).delete(id);emit(col);await write(col,"jp_del",{p_col:col,p_id:id})}}}
 ;const collection=col=>({doc:id=>doc(col+"/"+id),async add(data){const id=rid();await doc(col+"/"+id).set(data);return{id:id}},async get(){await ensure();return snap(col)},onSnapshot(fn,err){const s={fn:fn};(subs[col]||(subs[col]=[])).push(s);if(cache[col]&&first)fn(snap(col));ensure().then(()=>{if(!cache[col]){cache[col]=new Map;fn(snap(col))}},e=>err&&err(e));return()=>{
-subs[col]=subs[col].filter(x=>x!==s)}}});return{collection:collection,doc:doc}}return{ready:!!sb,async session(){if(!sb||!pw)return null;const e=await check(pw);if(e&&bad(e)){this.forget();return null}return e?{offline:true}:{ok:true}},async login(p){return check(p)},forget(){pw=null;try{localStorage.removeItem(KEY)}catch(e){}},async logout(){this.forget()},makeDb:makeDb}})()</script> <script>{const $=s=>document.querySelector(s);const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};const shift=(s,n)=>{const d=parse(s)
+subs[col]=subs[col].filter(x=>x!==s)}}});return{collection:collection,doc:doc,refresh:()=>pull().catch(()=>{})}}return{ready:!!sb,call(fn,args){return sb.rpc(fn,{p_pw:pw,...(args||{})})},async session(){if(!sb||!pw)return null;const e=await check(pw);if(e&&bad(e)){this.forget();return null}return e?{offline:true}:{ok:true}},async login(p){return check(p)},forget(){pw=null;try{localStorage.removeItem(KEY)}catch(e){}},async logout(){this.forget()},makeDb:makeDb}})()</script> <script>{const $=s=>document.querySelector(s);const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};const shift=(s,n)=>{const d=parse(s)
 ;d.setDate(d.getDate()+n);return ymd(d)};const md=s=>{const d=parse(s);return d.getMonth()+1+"/"+d.getDate()};const daysBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);const lastSunday=()=>{const d=new Date;d.setDate(d.getDate()-d.getDay());return ymd(d)};const thisSunday=()=>{const d=new Date;const w=d.getDay();if(w)d.setDate(d.getDate()+7-w);return ymd(d)}
 ;const NEW="새신자셀",VISIT_WEEKS=4,CLIMB_WEEK=4,PRAYER_OLD=35,ROLE={"리더":"셀리더","파트너":"셀파트너"};const PLAN={"01-03":["주트로 소개","새친구 환영회","신년주일"],"01-10":["주트로 파크 소개","겨울수련회 1/10~12"],"01-17":["Jesus Catch Up! (표어)"],"01-24":["수련회 그 후"],"01-31":["자유 주제 · 간증"],"02-07":["헌금","셀 인수인계"],"02-14":["성교육","학생 주도 셀 시작"],"02-21":["연애와 결혼"],"02-28":["진짜를 만져라"],"03-07":["개학 · 새 학기"],"03-14":["복음 ① 죄","BLACK DAY"],
 "03-21":["복음 ② 십자가","RED DAY","종려주일"],"03-28":["복음 ③ 새 사람","WHITE DAY","부활주일"],"04-04":["아담과 하와"],"04-11":["노아"],"04-18":["아브라함"],"04-25":["♪ 주 이름 찬양","중간고사 직전"],"05-02":["요셉","셀 아웃팅 달"],"05-09":["부모 공경","어버이주일"],"05-16":["성령 · 증인","성령강림주일"],"05-23":["모세"],"05-30":["여호수아","모의평가 주간"],"06-06":["기드온"],"06-13":["사무엘"],"06-20":["다윗"],"06-27":["♪ 내 평생에 가는 길","기말고사 직전"],"07-04":["솔로몬"],"07-11":["예레미야"],
@@ -51,7 +99,7 @@ $("#banner").className="banner dash";$("#banner").innerHTML=`<div><h2>대시보�
 ;const abs=vis.filter(s=>isAbs(date,s));$("#absSum").textContent=rec?`${abs.length}명 · 심방·연락을 마치면 눌러 주세요`:"아직 출석 체크 전";let h="";if(!rec)h+=`<div class="none">${esc(md(date))}은 아직 출석 체크 전이에요. 아래 출석 현황에서 온 친구를 누르면 시작돼요.</div>`;else if(!abs.length)h+='<div class="none">오늘은 모두 왔어요</div>';else h+=group(abs).map(([c,arr])=>{arr.sort((a,b)=>isNew(b)-isNew(a)||stats(b).streak-stats(a).streak)
 ;const todo=arr.filter(s=>!days[date]?.visited?.[s.id]).length;return`<div class="agrp"><h3>${esc(c)}${coach(c)?" · "+esc(coach(c)):""}<small>심방 ${todo?todo+"명 남음":"완료"}</small></h3><div class="alist">${arr.map(s=>{const x=stats(s),v=!!days[date]?.visited?.[s.id]
 ;const tag=isNew(s)?`<em class="n">새신자셀 ${Math.min(presentCount(s),3)}주차</em>`:x.streak>=VISIT_WEEKS?`<em>집중 심방 ${x.streak}주</em>`:x.streak>1?`<em>${x.streak}주 연속</em>`:"<span>이번 주</span>"
-;return`<div class="ac${v?" done":""}"><div class="t1"><b>${label(s)}${notionLink(s)}</b><span class="${x.pct!==null&&x.pct<75?"lo":""}">${x.pct??"-"}%</span></div><div class="t2">${tag}${s.grade?`<span>${esc(s.grade)}</span>`:""}</div><button class="vis" data-visit="${esc(s.id)}" aria-pressed="${v}">${v?"✓ 심방 완료":"○ 심방 아직"}</button></div>`}).join("")}</div></div>`}).join("")
+;return`<div class="ac${v?" done":""}"><div class="t1"><b>${label(s)}${notionLink(s)}${telOf(s)?`<a class="tel" href="tel:${telOf(s)}">📞 전화</a>`:""}</b><span class="${x.pct!==null&&x.pct<75?"lo":""}">${x.pct??"-"}%</span></div><div class="t2">${tag}${s.grade?`<span>${esc(s.grade)}</span>`:""}</div><button class="vis" data-visit="${esc(s.id)}" aria-pressed="${v}">${v?"✓ 심방 완료":"○ 심방 아직"}</button></div>`}).join("")}</div></div>`}).join("")
 ;const longAll=vis.map(s=>[s,stats(s)]).filter(([,x])=>x.streak>=VISIT_WEEKS);if(longAll.length)h+=`<div class="side"><h3>집중 심방 대상 · ${VISIT_WEEKS}주 이상 연속 결석</h3>${longAll.map(([s,x])=>`<p><span>${esc(s.name)}</span><small>${esc(cellOf(s))}${coach(cellOf(s))?" · "+esc(coach(cellOf(s))):""} · ${x.streak}주 · ${x.pct}%</small></p>`).join("")}</div>`;$("#absent").innerHTML=h}function renderRoll(vis){
 const rec=recorded(date),here=vis.filter(s=>inRoll(s,date));const pN=here.filter(s=>isPresent(date,s.id)).length,aN=here.length-pN,T=here.length||1
 ;$("#tally").innerHTML=`<div class="tally"><span class="p"><b>${pN}</b>출석</span><span class="a"><b>${aN}</b>${rec?"결석":"아직"}</span><span class="t">${here.length}명 · 출석률 ${Math.round(pN/T*100)}%</span></div><div class="split" aria-hidden="true"><i style="width:${pN/T*100}%"></i></div>`;let groups=group(here)
@@ -103,10 +151,10 @@ else if(d.oundo!==undefined)doUndo().then(renderOrg);
 else if(d.oclear!==undefined){sel.clear();renderOrg()}
 else if(d.oclose!==undefined)closeOrg()}
 $("#orgBtn").onclick=openOrg;
-function render(){if(orgOpen())renderOrg();renderPlan();const all=roster(),vis=visible();$("#testbar").hidden=!students.some(s=>s.test)
+function render(){if(orgOpen())renderOrg();if(drwOpen())renderDrw();renderPlan();const all=roster(),vis=visible();$("#testbar").hidden=!students.some(s=>s.test)
 ;const list=[DASH,...cellNames(),...all.some(s=>cellOf(s)===UNA)?[UNA]:[],...all.some(isNew)?[NEW]:[]];if(!list.includes(cell))cell=DASH;const cnt={};all.forEach(s=>cnt[s.name]=(cnt[s.name]||0)+1);dupNames=new Set(Object.keys(cnt).filter(k=>cnt[k]>1));for(const id of["#newFold","#manage","#absentFold"])$(id).hidden=!isDash();applyFolds()
 ;$("#chips").innerHTML=all.length?list.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cell}">${esc(c)}</button>`).join(""):"";if(loaded>=2)$("#status").textContent=!all.length?"명단이 비어 있어요.":"누르면 바로 저장돼요.";renderBanner(vis);if(isDash())renderNewcomers();renderAbsent(vis);renderRoll(vis);renderPrayers(vis);renderSheet(vis)
-;$("#slist").innerHTML=manageList(all).map(s=>`<div class="srow"><span>${esc(s.name)} <small>${esc(cellOf(s))}${s.role?" · "+esc(ROLE[s.role]||s.role):""}${s.grade?" · "+esc(s.grade):""}${isNew(s)?" · 새신자":""}${s.joined?" · "+esc(s.joined.replace(/-/g,"."))+" 추가":""}</small>${notionLink(s)}</span><button class="btn sm" data-edit="${esc(s.id)}">수정</button></div>`).join("")}let sortMode="joined";function manageList(all){const q=($("#sq")?.value||"").trim().toLowerCase();let l=all.filter(s=>!q||[s.name,cellOf(s),s.grade,ROLE[s.role]||s.role,isNew(s)?"새신자":""].join(" ").toLowerCase().includes(q));l=l.slice().sort(sortMode==="name"?(a,b)=>a.name.localeCompare(b.name,"ko"):(a,b)=>(b.joined||"").localeCompare(a.joined||"")||a.name.localeCompare(b.name,"ko"));const c=$("#scount");if(c)c.textContent=(q?`검색 결과 ${l.length}명`:`전체 ${l.length}명`)+(sortMode==="name"?" · 가나다순":" · 최근 추가순 (추가 날짜가 없는 학생은 맨 아래, 가나다순)");if(!l.length&&q)setTimeout(()=>{$("#slist").innerHTML='<p class="none">찾는 학생이 없어요.</p>'});return l}const undoStack=[];function pushUndo(label,run){undoStack.push({label:label,run:run})
+;$("#slist").innerHTML=manageList(all).map(s=>`<div class="srow"><span>${esc(s.name)} <small>${esc(cellOf(s))}${s.role?" · "+esc(ROLE[s.role]||s.role):""}${s.grade?" · "+esc(s.grade):""}${s.gender?" · "+esc(s.gender):""}${isNew(s)?" · 새신자":""}${s.joined?" · "+esc(s.joined.replace(/-/g,"."))+" 추가":""}</small>${notionLink(s)}</span><button class="btn sm" data-edit="${esc(s.id)}">수정</button></div>`).join("")}let sortMode="joined";function manageList(all){const q=($("#sq")?.value||"").trim().toLowerCase();let l=all.filter(s=>!q||[s.name,cellOf(s),s.grade,ROLE[s.role]||s.role,isNew(s)?"새신자":""].join(" ").toLowerCase().includes(q));l=l.slice().sort(sortMode==="name"?(a,b)=>a.name.localeCompare(b.name,"ko"):(a,b)=>(b.joined||"").localeCompare(a.joined||"")||a.name.localeCompare(b.name,"ko"));const c=$("#scount");if(c)c.textContent=(q?`검색 결과 ${l.length}명`:`전체 ${l.length}명`)+(sortMode==="name"?" · 가나다순":" · 최근 추가순 (추가 날짜가 없는 학생은 맨 아래, 가나다순)");if(!l.length&&q)setTimeout(()=>{$("#slist").innerHTML='<p class="none">찾는 학생이 없어요.</p>'});return l}const undoStack=[];function pushUndo(label,run){undoStack.push({label:label,run:run})
 ;if(undoStack.length>30)undoStack.shift();updUndo()}function updUndo(){const b=$("#undo");const u=undoStack[undoStack.length-1];b.disabled=!u;b.title=u?"되돌리기: "+u.label:"되돌릴 행동이 없어요"}let toastT;function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT)
 ;toastT=setTimeout(()=>{el.hidden=true},2500)}async function doUndo(){const u=undoStack.pop();updUndo();if(!u||!db)return;try{await u.run();toast("되돌렸어요 · "+u.label)}catch(e){toast("되돌리지 못했어요")}}const nm=sid=>students.find(x=>x.id===sid)?.name||"";async function togglePresent(sid){if(!db)return;const now=!isPresent(date,sid),d=date,created=!days[date]
 ;pushUndo(`${nm(sid)} ${now?"출석":"출석 취소"}`,async()=>{const others=Object.entries(days[d]?.present||{}).some(([k,v])=>k!==sid&&v);if(created&&!others){delete days[d];render();await db.doc("days/"+d).delete()}else if(days[d]){days[d]={...days[d],present:{...days[d].present||{},[sid]:!now}};render();await db.doc("days/"+d).update({present:{[sid]:!now}})}});if(!days[date]){days[date]={date:date,
@@ -123,23 +171,237 @@ const name=$("#nName").value.trim();if(!name)return false;const p=$("#nPray").va
 present:{[id]:true},visited:{}});else await db.doc("days/"+date).update({present:{[id]:true}})}if(ref?.id){const id=ref.id,d=date;pushUndo(`새신자 ${name} 등록`,async()=>{await db.doc("students/"+id).delete();if(days[d]?.present?.[id])await db.doc("days/"+d).update({present:{[id]:false}})})}},"등록")}function editPrayer(sid){const s=students.find(x=>x.id===sid);if(!s)return
 ;dialog(`<h2>${esc(s.name)} 기도제목</h2><textarea id="pIn" rows="4" placeholder="이번 달 셀에서 나눈 기도제목"></textarea><p class="note">저장하면 오늘 날짜로 업데이트돼요.</p>`,async()=>{const t=$("#pIn").value.trim(),at=ymd(new Date),prev={prayer:s.prayer||"",prayerAt:s.prayerAt||""};pushUndo(`${s.name} 기도제목 수정`,async()=>{Object.assign(s,prev);render();await db.doc("students/"+sid).update(prev)});Object.assign(s,{prayer:t,
 prayerAt:at});render();await db.doc("students/"+sid).update({prayer:t,prayerAt:at})});$("#pIn").value=s.prayer||""}function editStudent(sid){const s=students.find(x=>x.id===sid);if(!s)return
-;dialog(`<h2>학생 정보</h2><label>이름<input class="in" id="eName"></label><label>셀 (셀리더 이름)<input class="in" id="eCell" list="cellList" placeholder="예: 진홍셀">${cellOptions()}</label><label>역할<select id="eRole"><option value="">셀원</option><option value="리더">셀리더</option><option value="파트너">셀파트너</option></select></label><label>학년${gradeSel("eGrade")}</label><label>기도제목<textarea id="ePray" rows="3"></textarea></label><label>노션 페이지 주소 (선택)<input class="in" id="eNotion" placeholder="https://www.notion.so/..."></label>${s.newcomer?`<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="eSettled" style="width:20px;height:20px"> 등반 완료 (새신자 표시 끄기)</label>`:""}<button class="btn warn" id="eLeft" type="button">명단에서 빼기</button>`,async()=>{
-const v={name:$("#eName").value.trim()||s.name,cell:$("#eCell").value.trim(),role:$("#eRole").value,grade:$("#eGrade").value,prayer:$("#ePray").value.trim(),notion:$("#eNotion").value.trim()};if(v.prayer!==(s.prayer||""))v.prayerAt=ymd(new Date);if(s.newcomer)v.settled=$("#eSettled").checked;const prev={};Object.keys(v).forEach(k=>prev[k]=s[k]??(typeof v[k]==="boolean"?false:""))
-;pushUndo(`${s.name} 정보 수정`,async()=>{Object.assign(s,prev);render();await db.doc("students/"+sid).update(prev)});Object.assign(s,v);render();await db.doc("students/"+sid).update(v)});$("#eName").value=s.name;$("#eCell").value=s.cell||"";$("#eRole").value=s.role||"";$("#eGrade").value=s.grade||"";$("#ePray").value=s.prayer||"";$("#eNotion").value=s.notion||""
+;dialog(`<h2>학생 정보</h2><label>이름<input class="in" id="eName"></label><label>셀 (셀리더 이름)<input class="in" id="eCell" list="cellList" placeholder="예: 진홍셀">${cellOptions()}</label><label>역할<select id="eRole"><option value="">셀원</option><option value="리더">셀리더</option><option value="파트너">셀파트너</option></select></label><label>학년${gradeSel("eGrade")}</label><label>성별<select id="eGender"><option value="">-</option><option>남</option><option>여</option></select></label><label>연락처 (선택)<input class="in" id="ePhone" inputmode="tel" placeholder="010-0000-0000"></label><label>기도제목<textarea id="ePray" rows="3"></textarea></label><label>노션 페이지 주소 (선택)<input class="in" id="eNotion" placeholder="https://www.notion.so/..."></label>${s.newcomer?`<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="eSettled" style="width:20px;height:20px"> 등반 완료 (새신자 표시 끄기)</label>`:""}<button class="btn warn" id="eLeft" type="button">명단에서 빼기</button>`,async()=>{
+const v={name:$("#eName").value.trim()||s.name,cell:$("#eCell").value.trim(),role:$("#eRole").value,grade:$("#eGrade").value,prayer:$("#ePray").value.trim(),notion:$("#eNotion").value.trim(),gender:$("#eGender").value,phone:phoneFmt($("#ePhone").value)};if(v.prayer!==(s.prayer||""))v.prayerAt=ymd(new Date);if(s.newcomer)v.settled=$("#eSettled").checked;const prev={};Object.keys(v).forEach(k=>prev[k]=s[k]??(typeof v[k]==="boolean"?false:""))
+;pushUndo(`${s.name} 정보 수정`,async()=>{Object.assign(s,prev);render();await db.doc("students/"+sid).update(prev)});Object.assign(s,v);render();await db.doc("students/"+sid).update(v)});$("#eName").value=s.name;$("#eCell").value=s.cell||"";$("#eRole").value=s.role||"";$("#eGrade").value=s.grade||"";$("#ePray").value=s.prayer||"";$("#eNotion").value=s.notion||"";$("#eGender").value=s.gender||"";$("#ePhone").value=s.phone||""
 ;if(s.newcomer)$("#eSettled").checked=!!s.settled;$("#eLeft").onclick=async()=>{s.left=true;closeDlg();pushUndo(`${s.name} 명단에서 빼기`,async()=>{s.left=false;render();await db.doc("students/"+sid).update({left:false})});render();await db.doc("students/"+sid).update({left:true})}}const cellId=c=>encodeURIComponent(c).replace(/%/g,"_");function editCoaches(){const cl=cellNames();if(!cl.length)return
 ;dialog(`<h2>셀코치 지정</h2><p class="note">셀마다 담당 셀코치 이름을 적으면 결석자와 통계에 표시돼요.</p>${cl.map((c,i)=>`<label>${esc(c)}<input class="in" data-ci="${i}"></label>`).join("")}`,async()=>{for(const[i,c]of cl.entries()){const v=document.querySelector(`[data-ci="${i}"]`).value.trim();if(v!==coach(c)){cells[c]={name:c,coach:v};await db.doc("cells/"+cellId(c)).set({name:c,coach:v})}}render()});cl.forEach((c,i)=>{
 document.querySelector(`[data-ci="${i}"]`).value=coach(c)})}function promote(){const all=roster(),g3=all.filter(s=>s.grade==="고3");dialog(`<h2>학년 올리기</h2><p class="note">고3 ${g3.length}명은 졸업 처리되어 명단에서 빠지고(기록은 남아요), 고1·고2는 한 학년씩 올라가요. 학년이 비어 있는 학생은 그대로예요. 12/26 졸업·파송 즈음 한 번만 누르세요.</p>`,async()=>{for(const s of all){const v=s.grade==="고3"?{left:true,graduated:date}:s.grade==="고2"?{grade:"고3"
 }:s.grade==="고1"?{grade:"고2"}:null;if(v){Object.assign(s,v);await db.doc("students/"+s.id).update(v)}}render()},"올리기")}function resetAll(){dialog(`<h2>처음부터 시작할까요?</h2><p class="note">학생 명단, 셀코치, 모든 주일 기록이 지워지고 되돌릴 수 없어요. 계속하려면 아래 칸에 <b>지우기</b>라고 적어 주세요.</p><input class="in" id="rIn" autocomplete="off">`,async()=>{if($("#rIn").value.trim()!=="지우기")return false
-;$("#status").textContent="기록을 지우는 중이에요…";for(const col of["days","students","cells","marks"]){const q=await db.collection(col).get();for(const d of q.docs)await db.doc(col+"/"+d.id).delete()}},"모두 지우기")}document.addEventListener("click",e=>{if(e.target.closest("a"))return;const pr=e.target.closest("[data-pray]");if(pr){editPrayer(pr.dataset.pray);return}const t=e.target.closest("button")
+;$("#status").textContent="기록을 지우는 중이에요…";for(const col of["days","students","cells","marks"]){const q=await db.collection(col).get();for(const d of q.docs)await db.doc(col+"/"+d.id).delete()}},"모두 지우기")}
+/* ===== 학생 빠르게 추가 (+ 학생) ===== */
+const QA={cell:null,grade:"",gender:"",role:"",tab:"one",recent:[],preview:null};
+let qaEl=null;
+const qaOpen=()=>!!qaEl&&!qaEl.hidden;
+const normName=n=>String(n||"").replace(/\s/g,"");
+const givenCell=c=>{c=String(c||"").trim();if(!c)return"";return c.endsWith("셀")?c:c+"셀"};
+const drawCells=()=>(drawCfg&&Array.isArray(drawCfg.cells)?drawCfg.cells:[]);
+const allCellChoices=()=>[...new Set([...drawCells(),...cellNames()])];
+const telOf=s=>String(s.phone||"").replace(/[^0-9]/g,"");
+const phoneFmt=p=>{const d=String(p||"").replace(/[^0-9]/g,"");return d.length===11?d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7):d.length===10?d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6):String(p||"").trim()};
+function openQA(opts={}){
+  if(!db)return;
+  if(!qaEl){qaEl=document.createElement("div");qaEl.id="qa";document.body.appendChild(qaEl);qaEl.addEventListener("click",qaClick);qaEl.addEventListener("submit",qaSubmit);qaEl.addEventListener("input",qaInput)}
+  if(opts.cell!==undefined)QA.cell=opts.cell;
+  else if(QA.cell===null)QA.cell=(!isDash()&&cell!==UNA&&cell!==NEW)?cell:(cell===NEW?NEW:"");
+  if(opts.role!==undefined)QA.role=opts.role;
+  if(opts.tab)QA.tab=opts.tab;
+  QA.preview=null;
+  qaEl.hidden=false;document.body.style.overflow="hidden";renderQA();
+  setTimeout(()=>qaEl.querySelector(QA.tab==="one"?"#qName":"#qBulk")?.focus(),40);
+}
+function closeQA(){qaEl.hidden=true;document.body.style.overflow=(orgOpen()||drwOpen())?"hidden":""}
+const qchip=(k,v,t,on)=>`<button type="button" class="n" data-q${k}="${esc(v)}" aria-pressed="${on}">${esc(t)}</button>`;
+function renderQA(){
+  const keep={name:qaEl.querySelector("#qName")?.value||"",phone:qaEl.querySelector("#qPhone")?.value||"",newc:qaEl.querySelector("#qNewCell")?.value||"",bulk:qaEl.querySelector("#qBulk")?.value||""};
+  const choices=allCellChoices();
+  if(QA.cell&&QA.cell!==NEW&&!choices.includes(QA.cell))choices.push(QA.cell);
+  const cellChips=[qchip("cell","","미배정",QA.cell===""),...choices.map(c=>qchip("cell",c,c,QA.cell===c)),qchip("cell",NEW,"새신자셀",QA.cell===NEW)].join("");
+  const common=`<section><div class="sh"><h3>셀</h3></div><div class="ns">${cellChips}</div><form data-qform="newcell" style="display:flex;gap:8px;margin-top:8px"><input id="qNewCell" maxlength="20" placeholder="새 셀 (셀리더 이름)" value="${esc(keep.newc)}"><button class="mv">새 셀</button></form></section>
+<section><div class="sh"><h3>학년 · 성별 · 역할</h3></div><div class="ns">${["고1","고2","고3"].map(g=>qchip("grade",g,g,QA.grade===g)).join("")}<span class="sp"></span>${["남","여"].map(g=>qchip("gender",g,g,QA.gender===g)).join("")}<span class="sp"></span>${[["","셀원"],["리더","셀리더"],["파트너","셀파트너"]].map(([v,t])=>qchip("role",v,t,QA.role===v)).join("")}</div><p class="tip">고른 값은 다음 친구에게도 그대로 남아요. 한 번 더 누르면 비워져요.</p></section>`;
+  let body="";
+  if(QA.tab==="one"){
+    const where=QA.cell===NEW?"새신자셀":QA.cell||"미배정";
+    body=`<section class="big"><form data-qform="one"><label class="lb" for="qName">이름</label><input id="qName" maxlength="20" autocomplete="off" placeholder="이름 (본명)" value="${esc(keep.name)}" enterkeyhint="done"><input id="qPhone" inputmode="tel" maxlength="15" autocomplete="off" placeholder="연락처 (선택)" value="${esc(keep.phone)}"><button class="mv wide" type="submit">+ ${esc(where)}에 추가</button></form><div id="qHits">${hitsHtml(keep.name)}</div></section>${common}`;
+  }else{
+    const pv=QA.preview;
+    body=`<section class="big"><label class="lb" for="qBulk">한 줄에 한 명씩 붙여넣기</label><textarea id="qBulk" rows="7" placeholder="김하늘 고1 여 010-1234-5678&#10;박지우 고1 남&#10;문정욱셀 이수아 고2 여 파트너">${esc(keep.bulk)}</textarea><p class="tip">순서는 상관없어요. 이름·학년(고1)·성별(남/여)·셀(○○셀)·역할(리더/파트너)·연락처를 알아서 나눠요. 엑셀에서 복사해도 돼요. 비어 있는 칸은 아래에서 고른 값으로 채워요.</p><button type="button" class="mv wide" data-qpreview>미리 보기</button></section>${pv?`<section><div class="sh"><h3>이렇게 넣을게요 · ${pv.length}명</h3></div>${pv.map((r,i)=>`<div class="hit"><span><b>${esc(r.name)}</b> <small>${esc([r.grade,r.gender,r.cell===NEW?"새신자셀":r.cell||"미배정",r.role?ROLE[r.role]:"",phoneFmt(r.phone)].filter(Boolean).join(" · "))}</small>${r.match?`<em class="m">${r.act==="move"?"기존 친구 → 셀 옮기기":"같은 이름 있음 → 새로 추가"}</em>`:""}</span>${r.match?`<button type="button" data-qtog="${i}">${r.act==="move"?"새로 추가로":"옮기기로"}</button>`:""}</div>`).join("")}<button type="button" class="mv wide" data-qsaveall style="margin-top:10px">${pv.length}명 모두 넣기</button></section>`:""}${common}`;
+  }
+  const rec=QA.recent.slice(-8).reverse();
+  qaEl.innerHTML=`<div class="oh"><div><h2>학생 추가</h2><button type="button" data-qclose>닫기</button></div><div class="tabs">${[["one","한 명씩"],["bulk","여러 명 붙여넣기"]].map(([k,t])=>`<button type="button" data-qtab="${k}" aria-pressed="${QA.tab===k}">${t}</button>`).join("")}</div></div><main>${body}${rec.length?`<section><div class="sh"><h3>방금 넣은 친구 · ${QA.recent.length}명</h3><button type="button" data-oundo ${undoStack.length?"":"disabled"}>↶ 마지막 취소</button></div>${rec.map(r=>`<p class="rc">${esc(r)}</p>`).join("")}</section>`:""}</main>`;
+}
+function hitsHtml(name){const q=normName(name);const hits=q?roster().filter(s=>normName(s.name).includes(q)).slice(0,6):[];return hits.length?`<div class="hits"><p class="tip">이미 명단에 있는 친구예요. 맞으면 <b>${QA.cell===NEW?"새신자셀로":"여기로"}</b>를 누르세요.</p>${hits.map(s=>`<div class="hit"><span><b>${esc(s.name)}</b> <small>${esc([s.grade,cellOf(s),s.role?ROLE[s.role]||s.role:""].filter(Boolean).join(" · "))}</small></span><button type="button" data-qmove="${esc(s.id)}">${QA.cell===NEW?"새신자셀로":"여기로"}</button></div>`).join("")}</div>`:""}
+function qaInput(e){if(e.target.id==="qName"){const h=qaEl.querySelector("#qHits");if(h)h.innerHTML=hitsHtml(e.target.value)}}
+async function addOne(o){
+  const isN=o.cell===NEW;
+  const data={name:o.name,cell:isN?"":o.cell,role:isN?"":o.role,grade:o.grade,prayer:"",prayerAt:"",joined:date,left:false,newcomer:isN,settled:false};
+  if(o.gender)data.gender=o.gender;if(o.phone)data.phone=phoneFmt(o.phone);
+  const ref=await db.collection("students").add(data);
+  if(isN&&ref?.id){if(!days[date])await db.doc("days/"+date).set({date:date,present:{[ref.id]:true},visited:{}});else await db.doc("days/"+date).update({present:{[ref.id]:true}})}
+  return ref?.id;
+}
+function moveChange(s,o){
+  const v={};
+  if(o.cell===NEW){if(!isNew(s)){v.newcomer=true;v.settled=false}v.cell="";v.role=""}
+  else{v.cell=o.cell||(isNew(s)?"미배정":"");v.role=o.role||"";if(isNew(s)&&o.cell&&presentCount(s)>=CLIMB_MIN)v.settled=true}
+  if(o.grade&&!s.grade)v.grade=o.grade;
+  if(o.gender&&!s.gender)v.gender=o.gender;
+  if(o.phone&&!s.phone)v.phone=phoneFmt(o.phone);
+  return v;
+}
+async function qaSubmit(e){
+  e.preventDefault();
+  const f=e.target.dataset.qform;
+  if(f==="newcell"){const n=givenCell(qaEl.querySelector("#qNewCell").value);if(!n)return toast("셀리더 이름을 적어 주세요");if(n===NEW||n===UNA)return toast("다른 이름을 적어 주세요");QA.cell=n;qaEl.querySelector("#qNewCell").value="";renderQA();qaEl.querySelector("#qName")?.focus();return}
+  if(f!=="one")return;
+  const name=qaEl.querySelector("#qName").value.trim().replace(/\s+/g," ");
+  if(!name)return toast("이름을 적어 주세요");
+  const same=roster().filter(s=>normName(s.name)===normName(name));
+  if(same.length&&!QA.dupOk){QA.dupOk=name;toast(`${name} 이(가) 이미 있어요. 위에서 '여기로'를 누르거나, 동명이인이면 추가를 한 번 더 누르세요`);return}
+  if(QA.dupOk&&normName(QA.dupOk)!==normName(name)&&same.length){QA.dupOk=name;toast(`${name} 이(가) 이미 있어요. 동명이인이면 한 번 더 누르세요`);return}
+  QA.dupOk=null;
+  const o={name:name,cell:QA.cell||"",role:QA.role,grade:QA.grade,gender:QA.gender,phone:qaEl.querySelector("#qPhone").value.trim()};
+  if(o.role==="리더"&&!o.cell){o.cell=givenCell(name);QA.cell=o.cell}
+  qaEl.querySelector("#qName").value="";qaEl.querySelector("#qPhone").value="";
+  const id=await addOne(o);
+  if(id)pushUndo(`${name} 추가`,async()=>{await db.doc("students/"+id).delete()});
+  const where=o.cell===NEW?"새신자셀":o.cell||"미배정";
+  QA.recent.push(`${name} → ${where}${o.role?" · "+ROLE[o.role]:""}`);
+  toast(`${name} → ${where} 추가했어요`);
+  if(o.role==="리더")QA.role="";
+  renderQA();qaEl.querySelector("#qName")?.focus();
+}
+function parseLine(l){
+  let t=l.replace(/\t/g," ");
+  let phone="";const pm=t.match(/01[0-9][-.\s]?\d{3,4}[-.\s]?\d{4}/);if(pm){phone=pm[0];t=t.replace(pm[0]," ")}
+  const toks=t.split(/[\s,]+/).filter(Boolean);
+  let grade="",gender="",role="",c="";const names=[];
+  for(const k of toks){
+    let m;
+    if((m=k.match(/^고?([123])(학년)?$/)))grade="고"+m[1];
+    else if(/^(남|여|남자|여자)$/.test(k))gender=k[0];
+    else if(/^(셀)?(리더|파트너)$/.test(k))role=k.replace("셀","");
+    else if(k.length>=2&&k.endsWith("셀"))c=k;
+    else if(k==="새신자")c=NEW;
+    else names.push(k);
+  }
+  const multi=names.length>1&&names.every(n=>/^[가-힣]{2,4}$/.test(n));
+  const list=multi?names:[names.join(" ")];
+  return list.filter(Boolean).map(n=>({name:n,grade,gender,role,cell:c,phone}));
+}
+function qaPreview(){
+  const lines=qaEl.querySelector("#qBulk").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  const rows=lines.flatMap(parseLine).map(r=>{
+    const o={...r,grade:r.grade||QA.grade,gender:r.gender||QA.gender,role:r.role||(r.cell?"":QA.role),cell:r.cell||QA.cell||""};
+    const m=roster().filter(s=>normName(s.name)===normName(o.name));
+    o.match=m.length;o.sid=m.length===1?m[0].id:null;o.act=m.length===1?"move":"add";
+    return o;
+  });
+  if(!rows.length)return toast("붙여넣은 이름이 없어요");
+  QA.preview=rows;renderQA();
+}
+async function qaSaveAll(){
+  const rows=QA.preview||[];if(!rows.length)return;
+  const made=[],moved=[];
+  for(const r of rows){
+    if(r.act==="move"&&r.sid){const s=students.find(x=>x.id===r.sid);if(s){const v=moveChange(s,r);moved.push([s,v])}}
+    else{const id=await addOne(r);if(id)made.push(id)}
+    QA.recent.push(`${r.name} → ${r.cell===NEW?"새신자셀":r.cell||"미배정"}${r.act==="move"&&r.sid?" (옮김)":""}`);
+  }
+  if(moved.length)await orgSave(`${moved.length}명 셀 옮기기`,moved);
+  if(made.length)pushUndo(`${made.length}명 명단 추가`,async()=>{for(const id of made)await db.doc("students/"+id).delete()});
+  toast(`${made.length}명 추가${moved.length?`, ${moved.length}명 옮김`:""}`);
+  QA.preview=null;qaEl.querySelector("#qBulk").value="";renderQA();
+}
+function qaClick(e){
+  e.stopPropagation();
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  const tog=(k,v)=>{QA[k]=QA[k]===v&&k!=="cell"?"":v;renderQA()};
+  if(d.qcell!==undefined)tog("cell",d.qcell);
+  else if(d.qgrade!==undefined)tog("grade",d.qgrade);
+  else if(d.qgender!==undefined)tog("gender",d.qgender);
+  else if(d.qrole!==undefined){QA.role=d.qrole;renderQA()}
+  else if(d.qtab!==undefined){QA.tab=d.qtab;QA.preview=null;renderQA()}
+  else if(d.qclose!==undefined)closeQA();
+  else if(d.qpreview!==undefined)qaPreview();
+  else if(d.qsaveall!==undefined)qaSaveAll();
+  else if(d.qtog!==undefined){const r=QA.preview[+d.qtog];if(r.act==="move")r.act="add";else if(r.sid)r.act="move";else toast("같은 이름이 여러 명이라 관리 화면에서 옮겨 주세요");renderQA()}
+  else if(d.qmove!==undefined){const s=students.find(x=>x.id===d.qmove);if(!s)return;const o={cell:QA.cell||"",role:QA.role,grade:QA.grade,gender:QA.gender,phone:qaEl.querySelector("#qPhone")?.value.trim()||""};const where=o.cell===NEW?"새신자셀":o.cell||"미배정";orgSave(`${s.name} → ${where}`,[[s,moveChange(s,o)]]);QA.recent.push(`${s.name} → ${where} (옮김)`);qaEl.querySelector("#qName").value="";qaEl.querySelector("#qPhone").value="";QA.dupOk=null;toast(`${s.name} → ${where}`);renderQA();qaEl.querySelector("#qName")?.focus()}
+  else if(d.oundo!==undefined)doUndo().then(()=>{QA.recent.pop();renderQA()});
+}
+
+/* ===== QR 셀뽑기 (선생님 화면) ===== */
+let drawCfg=null,picks={},drwEl=null,drwTimer=null;
+const drwOpen=()=>!!drwEl&&!drwEl.hidden;
+const DRAW_URL=()=>new URL("draw/?k="+encodeURIComponent(drawCfg?.code||""),location.href.split("#")[0].replace(/[^/]*$/,"")).href;
+const newCode=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return Array.from(a,x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("")};
+async function saveCfg(patch){
+  const base=drawCfg||{open:false,code:newCode(),cells:[],split:true,mark:true,title:"주트로 셀뽑기"};
+  drawCfg={...base,...patch};
+  renderDrw();
+  await db.doc("draw/config").set(drawCfg);
+}
+function qrSvg(text,px){
+  if(!window.qrcode)return"";
+  const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount(),m=2,s=n+m*2;let p="";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+m},${r+m}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${s} ${s}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="셀뽑기 QR"><rect width="${s}" height="${s}" fill="#fff"/><path d="${p}" fill="#1c1210"/></svg>`;
+}
+function loadQR(){if(window.qrcode)return Promise.resolve();return new Promise(res=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=res;s.onerror=res;document.head.appendChild(s)})}
+function openDrw(){
+  if(!db)return;
+  if(!drwEl){drwEl=document.createElement("div");drwEl.id="drw";document.body.appendChild(drwEl);drwEl.addEventListener("click",drwClick);drwEl.addEventListener("submit",drwSubmit);drwEl.addEventListener("change",drwChange)}
+  drwEl.hidden=false;document.body.style.overflow="hidden";renderDrw();loadQR().then(renderDrw);
+  clearInterval(drwTimer);drwTimer=setInterval(()=>{if(drwOpen()&&document.visibilityState==="visible")db.refresh?.()},4000);
+}
+function closeDrw(){drwEl.hidden=true;clearInterval(drwTimer);document.body.style.overflow=(orgOpen()||qaOpen())?"hidden":""}
+function renderDrw(){
+  if(!drwOpen())return;
+  const y=drwEl.scrollTop,cfg=drawCfg,cl=drawCells(),split=cfg?.split!==false;
+  const stOf=id=>students.find(x=>x.id===id);const pl=Object.values(picks).map(p=>{const st=stOf(p.sid);return st?{...p,cell:st.left?"":st.cell,name:st.name,gender:st.gender||p.gender,grade:st.grade||p.grade}:p});
+  const leadersOf=c=>roster().filter(s=>s.cell===c&&(s.role==="리더"||s.role==="파트너"));
+  const cellCards=cl.map(c=>{
+    const L=leadersOf(c),P=pl.filter(p=>p.cell===c);
+    const all=[...L.map(s=>({g:s.gender||""})),...P.map(p=>({g:p.gender||""}))];
+    const mN=all.filter(x=>x.g==="남").length,fN=all.filter(x=>x.g==="여").length;
+    return `<section><div class="sh"><h3>${esc(c)} <small>${all.length}명${split?` · 남 ${mN} · 여 ${fN}`:""}</small></h3><button type="button" data-dlead="${esc(c)}">+ 리더·파트너</button><button type="button" data-ddel="${esc(c)}" aria-label="${esc(c)} 빼기">×</button></div><div class="ns">${L.map(s=>`<button type="button" class="n lead" data-dedit="${esc(s.id)}">${esc(s.name)}<small>${esc(ROLE[s.role]||s.role)}${s.gender?" · "+esc(s.gender):" · 성별?"}</small></button>`).join("")||'<span class="warn">리더를 정해 주세요</span>'}${P.sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(p=>`<button type="button" class="n" data-dedit="${esc(p.sid)}">${esc(p.name)}<small>${esc([p.grade,p.gender].filter(Boolean).join(" · "))}${p.created?" · 새로":""}</small></button>`).join("")}</div></section>`}).join("");
+  const url=cfg?.code?DRAW_URL():"";
+  drwEl.innerHTML=`<div class="oh"><div><h2>셀뽑기</h2><button type="button" data-dclose>닫기</button></div><p>학생이 QR을 찍고 본명·학년·성별을 넣으면 ${split?"남녀를 따로 맞춰 ":""}가장 적은 셀로 뽑혀요. 뽑히면 출석부에 바로 들어가요.</p></div><main>
+<section class="stat ${cfg?.open?"on":""}"><div class="sh"><h3>${cfg?.open?"🟢 지금 뽑는 중":"⚪ 닫혀 있어요"} <small>뽑은 친구 ${pl.length}명</small></h3><button type="button" class="mv" data-dopen ${cl.length?"":"disabled"}>${cfg?.open?"닫기":"열기"}</button></div>${cl.length?"":'<p class="tip">먼저 아래에 셀 이름을 넣어 주세요.</p>'}${url?`<div class="qr">${qrSvg(url,220)}<div><button type="button" data-dbig>QR 크게 보기</button><button type="button" data-dcopy>링크 복사</button><p class="tip">학생은 비밀번호 없이 들어와서 <b>뽑기만</b> 할 수 있어요. 끝나면 꼭 닫기를 눌러 주세요.</p></div></div>`:""}</section>
+<section><div class="sh"><h3>셀 이름</h3></div><form data-dform="cell" style="display:flex;gap:8px"><input id="dCell" maxlength="20" placeholder="셀리더 이름 (예: 문정욱)"><button class="mv">추가</button></form><p class="tip">셀리더·셀파트너는 뽑지 않아요. 셀마다 <b>+ 리더·파트너</b>로 미리 넣고 성별도 꼭 골라 주세요.</p><div class="ns" style="margin-top:8px"><label class="ck"><input type="checkbox" data-dsplit ${split?"checked":""}> 남녀 따로 맞추기</label><label class="ck"><input type="checkbox" data-dmark ${cfg?.mark!==false?"checked":""}> 뽑으면 오늘 출석도 체크</label></div></section>
+${cellCards}
+<section><div class="sh"><h3>시험해 보기 · 정리</h3></div><p class="tip">미리 시험한 기록은 <b>뽑은 기록 되돌리기</b>로 지우면, 새로 생긴 학생은 지워지고 옮겨진 학생은 원래 셀로 돌아가요. 이름 오타는 이름을 눌러 고치면 돼요.</p><div class="ns"><button type="button" data-dreset ${pl.length?"":"disabled"}>뽑은 기록 되돌리기</button><button type="button" data-dcode>QR 새로 만들기</button></div></section></main>`;
+  drwEl.scrollTop=y;
+}
+async function drwSubmit(e){
+  e.preventDefault();
+  if(e.target.dataset.dform==="cell"){const n=givenCell(drwEl.querySelector("#dCell").value);if(!n)return;if(n===NEW||n===UNA)return toast("다른 이름을 적어 주세요");if(drawCells().includes(n))return toast("이미 있는 셀이에요");await saveCfg({cells:[...drawCells(),n]});drwEl.querySelector("#dCell")?.focus()}
+}
+function drwChange(e){const d=e.target.dataset;if(d.dsplit!==undefined)saveCfg({split:e.target.checked});else if(d.dmark!==undefined)saveCfg({mark:e.target.checked})}
+function bigQR(){
+  const ov=$("#ov");ov.hidden=false;ov.className="ov qrbig";
+  ov.innerHTML=`<div class="qrcard"><h2>JESUS CATCH UP! 셀뽑기</h2>${qrSvg(DRAW_URL(),520)}<p>폰 카메라로 QR을 찍고<br><b>본명</b>을 넣어 내 셀을 뽑아요 🎲</p><button class="btn" id="qrClose" type="button">닫기</button></div>`;
+  $("#qrClose").onclick=closeDlg;ov.onclick=e=>{if(e.target===ov)closeDlg()};
+}
+async function drwClick(e){
+  e.stopPropagation();
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.dclose!==undefined)closeDrw();
+  else if(d.dopen!==undefined){const open=!drawCfg?.open;if(open){const noLead=drawCells().filter(c=>!roster().some(s=>s.cell===c&&s.role==="리더"));if(noLead.length&&!confirm(`리더가 없는 셀이 있어요: ${noLead.join(", ")}\n그래도 열까요?`))return}await saveCfg({open:open});toast(open?"셀뽑기를 열었어요":"셀뽑기를 닫았어요")}
+  else if(d.dbig!==undefined)bigQR();
+  else if(d.dcopy!==undefined){try{await navigator.clipboard.writeText(DRAW_URL());toast("링크를 복사했어요")}catch(x){prompt("링크",DRAW_URL())}}
+  else if(d.dlead!==undefined){openQA({cell:d.dlead,role:"리더",tab:"one"})}
+  else if(d.ddel!==undefined){const c=d.ddel;if((Object.values(picks).some(p=>p.cell===c))&&!confirm(`${c}에 이미 뽑힌 친구가 있어요. 뽑기 목록에서만 뺄까요? (학생 셀은 그대로예요)`))return;await saveCfg({cells:drawCells().filter(x=>x!==c)})}
+  else if(d.dedit!==undefined)editStudent(d.dedit);
+  else if(d.dcode!==undefined){if(!confirm("QR을 새로 만들면 예전 QR은 더 이상 안 열려요. 만들까요?"))return;await saveCfg({code:newCode()});toast("새 QR을 만들었어요")}
+  else if(d.dreset!==undefined){
+    dialog(`<h2>뽑은 기록을 되돌릴까요?</h2><p class="note">뽑은 친구 ${Object.keys(picks).length}명의 기록이 지워져요. 새로 생긴 학생은 지워지고, 원래 있던 학생은 예전 셀로 돌아가요. 실제로 뽑은 뒤에는 누르지 마세요. 계속하려면 <b>되돌리기</b>라고 적어 주세요.</p><input class="in" id="drIn" autocomplete="off">`,async()=>{
+      if($("#drIn").value.trim()!=="되돌리기")return false;
+      const{error}=await JP.call("jp_draw_reset",{});
+      if(error){toast("되돌리지 못했어요: "+(error.message||error));return}
+      toast("뽑은 기록을 되돌렸어요");await db.refresh?.();
+    },"되돌리기");
+  }
+}
+
+document.addEventListener("click",e=>{if(e.target.closest("a"))return;const pr=e.target.closest("[data-pray]");if(pr){editPrayer(pr.dataset.pray);return}const t=e.target.closest("button")
 ;if(!t)return;if(t.dataset.c){cell=t.dataset.c;render()
 }else if(t.dataset.s)togglePresent(t.dataset.s);else if(t.dataset.visit)toggleVisit(t.dataset.visit);else if(t.dataset.edit)editStudent(t.dataset.edit);else if(!db)return;else if(t.dataset.assign)assign(t.dataset.assign,t.dataset.to);else if(t.id==="bring")bring();else if(t.id==="addNew"||t.id==="addNew2")addNewcomer();else if(t.id==="coachBtn")editCoaches();else if(t.id==="promoteBtn")promote();else if(t.id==="resetBtn")resetAll();else if(t.id==="delDay"){
 dialog(`<h2>${esc(md(date))} 기록을 지울까요?</h2><p class="note">이 날의 출석 표시가 모두 지워지고 출석률 계산에서 빠져요.</p>`,async()=>{const d=date,prev=JSON.parse(JSON.stringify(days[date]||{date:date}));pushUndo(`${md(d)} 기록 지우기`,async()=>{days[d]=prev;render();await db.doc("days/"+d).set(prev)});delete days[date];render();await db.doc("days/"+date).delete()},"지우기")}});document.addEventListener("keydown",e=>{
-const pr=e.target.closest?.("[data-pray]");if(pr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();editPrayer(pr.dataset.pray)}});$("#sheetFold").addEventListener("toggle",()=>renderSheet(visible()));FOLDS.forEach(id=>document.getElementById(id).addEventListener("toggle",()=>{if(foldMode)saveFolds()}));$("#addBtn").onclick=async()=>{if(!db)return
-;const lines=$("#bulk").value.split("\n").map(l=>l.trim()).filter(Boolean),made=[];for(const l of lines){const p=l.split(/\s+/);let grade="",role="";const last=()=>p[p.length-1];if(p.length>1&&/^(셀)?(리더|파트너)$/.test(last()))role=p.pop().replace("셀","");if(p.length>1&&/^고?[123]$/.test(last())){grade=p.pop();if(!grade.startsWith("고"))grade="고"+grade}const c=p.length>1?p.shift():""
-;const name=p.join(" ");const ref=await db.collection("students").add({name:name,cell:c,role:role,grade:grade,prayer:"",prayerAt:"",joined:date,left:false,newcomer:false,settled:false});if(ref?.id)made.push(ref.id)}if(made.length)pushUndo(`${made.length}명 명단 추가`,async()=>{for(const id of made)await db.doc("students/"+id).delete()});$("#bulk").value=""};const setDate=v=>{if(v){date=v
+const pr=e.target.closest?.("[data-pray]");if(pr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();editPrayer(pr.dataset.pray)}});$("#sheetFold").addEventListener("toggle",()=>renderSheet(visible()));FOLDS.forEach(id=>document.getElementById(id).addEventListener("toggle",()=>{if(foldMode)saveFolds()}));$("#addBtn").onclick=()=>openQA({tab:"bulk"});$("#qaBtn").onclick=()=>openQA({tab:"one"});$("#drwBtn").onclick=openDrw;const setDate=v=>{if(v){date=v
 ;$("#date").value=v;render()}};$("#date").onchange=e=>setDate(e.target.value);$("#sq").oninput=()=>render();const setSort=m=>{sortMode=m;$("#sortJ").setAttribute("aria-pressed",String(m==="joined"));$("#sortN").setAttribute("aria-pressed",String(m==="name"));render()};$("#sortJ").onclick=()=>setSort("joined");$("#sortN").onclick=()=>setSort("name");$("#prev").onclick=()=>setDate(shift(date,-7));$("#undo").onclick=doUndo;$("#next").onclick=()=>setDate(shift(date,7));const t0=Date.now();function hideSplash(){const el=document.getElementById("splash");if(!el||el.dataset.h)return;el.dataset.h="1";setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),400)
 },Math.max(0,700-(Date.now()-t0)))}setTimeout(()=>{if(document.getElementById("login")?.hidden!==false)hideSplash()},8e3);render();const timer=setTimeout(()=>{if(loaded<2)$("#status").textContent="저장된 명단에 아직 연결되지 않았어요. 잠시 후 다시 확인해 주세요."},1e4);(async()=>{const sp=$("#splash"),lf=$("#login"),msg=$("#pwMsg");if(!window.JP?.ready){clearTimeout(timer);hideSplash()
 ;$("#status").textContent="저장소 설정(config.js)을 찾지 못했어요.";return}if(!await JP.session()){clearTimeout(timer);lf.hidden=false;$("#pw").focus();await new Promise(res=>{lf.onsubmit=async e=>{e.preventDefault();$("#pwBtn").disabled=true;msg.textContent="확인하는 중…";const err=await JP.login($("#pw").value);$("#pwBtn").disabled=false;if(err){
 msg.textContent=err.code==="28P01"||/bad password/.test(err.message||"")?"비밀번호가 맞지 않아요.":"연결하지 못했어요: "+(err.message||err);return}lf.hidden=true;msg.textContent="";res()}})}db=JP.makeDb(e=>{$("#status").textContent="저장하지 못했어요. 인터넷 연결을 확인해 주세요. ("+(e.message||e)+")"},()=>{JP.forget();location.reload()});const lo=document.createElement("button");lo.className="logout";lo.textContent="로그아웃"
 ;lo.onclick=async()=>{await JP.logout();location.reload()};$("#dayBtns").after(lo);const got={};const first=(k,q)=>{if(!got[k]&&!q.metadata?.fromCache){got[k]=1;loaded++;if(loaded>=2){clearTimeout(timer);hideSplash()}}};const err=e=>{clearTimeout(timer);hideSplash();$("#status").textContent="기록을 불러오지 못했어요. ("+(e?.message||e)+")"};db.collection("students").onSnapshot(q=>{students=q.docs.map(d=>({
-id:d.id,...d.data()}));first("s",q);render()},err);db.collection("days").onSnapshot(q=>{days={};q.docs.forEach(d=>{days[d.id]=d.data()||{}});first("d",q);render()},err);db.collection("cells").onSnapshot(q=>{cells={};q.docs.forEach(d=>{const v=d.data();if(v?.name)cells[v.name]=v});render()},()=>{})})()}</script> </body> </html> 
+id:d.id,...d.data()}));first("s",q);render()},err);db.collection("days").onSnapshot(q=>{days={};q.docs.forEach(d=>{days[d.id]=d.data()||{}});first("d",q);render()},err);db.collection("draw").onSnapshot(q=>{const d=q.docs.find(x=>x.id==="config");drawCfg=d?d.data():null;renderDrw()},()=>{});db.collection("draw_picks").onSnapshot(q=>{picks={};q.docs.forEach(d=>{picks[d.id]=d.data()});renderDrw()},()=>{});db.collection("cells").onSnapshot(q=>{cells={};q.docs.forEach(d=>{const v=d.data();if(v?.name)cells[v.name]=v});render()},()=>{})})()}</script> </body> </html> 
